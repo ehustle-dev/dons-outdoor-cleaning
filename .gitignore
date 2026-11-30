@@ -1,6 +1,7 @@
 node_modules
 dist
 .netlify
+.qa
 .DS_Store
 *.local
 dev.log

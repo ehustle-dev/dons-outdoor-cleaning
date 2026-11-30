@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ehustle-dev.github.io/dons-outdoor-cleaning/sitemap.xml
