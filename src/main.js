@@ -56,7 +56,7 @@ document.querySelectorAll(".hero.pass").forEach((el) => {
   });
 });
 
-const washTargets = document.querySelectorAll(".quote-strip, .sound");
+const washTargets = document.querySelectorAll(".sound");
 const mark = (node) => node.classList.add("is-washed");
 
 if (reduce) {

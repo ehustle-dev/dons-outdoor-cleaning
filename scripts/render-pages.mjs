@@ -40,19 +40,6 @@ const CHIPS = [
   ["Not sure", "not-sure"],
 ];
 
-function hosePath(n) {
-  const start = 20;
-  const end = 980;
-  const xs = Array.from({ length: n }, (_, i) => start + (i * (end - start)) / Math.max(n - 1, 1));
-  let d = `M ${xs[0]} 20`;
-  for (let i = 0; i < xs.length - 1; i += 1) {
-    const mid = (xs[i] + xs[i + 1]) / 2;
-    const y = i % 2 === 0 ? 2 : 34;
-    d += ` C ${mid} ${y}, ${mid} ${y}, ${xs[i + 1]} 20`;
-  }
-  return d;
-}
-
 function srcset(prefix, base, widths) {
   return widths.map((w) => `${prefix}${base}-${w}w.webp ${w}w`).join(", ");
 }
@@ -124,11 +111,8 @@ function surfaceIndex(prefix, omit) {
 }
 
 function steps(h2, items) {
-  const lis = items.map(([title, copy]) => `<li><span class="dot" aria-hidden="true"></span><h3>${title}</h3><p>${copy}</p></li>`).join("");
-  return `<section class="section"><div class="wrap"><h2>${h2}</h2><ol class="steps" style="--n:${items.length}">
-    <svg class="hose-h" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"><path d="${hosePath(items.length)}" fill="none" stroke="#012556" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-    <svg class="hose-v" viewBox="0 0 20 200" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0 C18 40, 2 70, 10 110 S 18 170, 10 200" fill="none" stroke="#012556" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-    ${lis}</ol></div></section>`;
+  const lis = items.map(([title, copy]) => `<li><span class="dot" aria-hidden="true"></span><div><h3>${title}</h3><p>${copy}</p></div></li>`).join("");
+  return `<section class="section section--steps"><div class="wrap"><h2>${h2}</h2><ol class="steps" style="--n:${items.length}">${lis}</ol></div></section>`;
 }
 
 function faq(h2, items) {
@@ -155,7 +139,7 @@ function others(prefix, omit) {
 }
 
 function quoteStrip(h2) {
-  return `<div class="quote-strip pass"><svg class="hose-arrive" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 96 C 180 68, 280 114, 420 90 S 700 62, 900 94 L 1040 78" fill="none" stroke="#012556" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="pass__band"><div class="wrap"><h2>${h2}</h2></div></div><div class="gun">${gun}</div></div>`;
+  return `<div class="quote-strip"><div class="wrap quote-strip__row"><h2>${h2}</h2><div class="gun">${gun}</div></div></div>`;
 }
 
 function quoteBlock(opts) {
@@ -253,7 +237,6 @@ ${header(prefix, opts.nav, quoteHref)}
 ${opts.crumb ? `<div class="crumbs-bar"><nav class="crumbs wrap" aria-label="Breadcrumb">${opts.crumb}</nav></div>` : ""}
 ${opts.main}
 </main>
-<div class="pass pass--night pass--divider" aria-hidden="true"><div class="pass__band"></div></div>
 ${footer(prefix)}
 ${opts.hideDock ? "" : `<div class="dock"><a href="tel:0428652356">Call</a><a href="${quoteHref}">Free quote</a></div>`}
 <script type="module" src="${prefix}src/main.js"></script>
@@ -536,7 +519,7 @@ ${hero({
   formHtml: form({ prefix: p, page: "service-areas", heading: "Is my suburb covered?", suburbFirst: true, hero: true }),
 })}
 <section class="section"><div class="wrap"><figure class="coast"><figcaption class="vh">Diagram of the three service regions from north to south: Newcastle, the Central Coast, and Northern Sydney.</figcaption>
-<svg class="coast__line" viewBox="0 0 80 640" preserveAspectRatio="none" aria-hidden="true"><path d="M40 16 C 64 110, 16 170, 40 250 S 16 400, 40 470 S 64 560, 40 624" fill="none" stroke="#012556" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+<svg class="coast__line" viewBox="0 0 80 640" preserveAspectRatio="none" aria-hidden="true"><path d="M53 28 L53 608" fill="none" stroke="#012556" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
 <a class="coast__stop coast__stop--n" href="#newcastle"><span class="coast__dot" aria-hidden="true"></span>Newcastle</a>
 <a class="coast__stop coast__stop--c" href="#central-coast"><span class="coast__dot coast__dot--lg" aria-hidden="true"></span>Central Coast<span class="note">home base</span></a>
 <a class="coast__stop coast__stop--s" href="#northern-sydney"><span class="coast__dot" aria-hidden="true"></span>Northern Sydney</a>
@@ -649,7 +632,7 @@ ${faq("Before you send it", [
 function privacy() {
   const p = "../";
   const main = `
-<section class="pass pass-strip"><div class="pass__band"><div class="wrap"><h1>How we handle your details</h1></div></div></section>
+<section class="plain-strip"><div class="wrap"><h1>How we handle your details</h1></div></section>
 <section class="section"><div class="wrap privacy-body">
 <p class="lead">This page explains what Don's Outdoor Cleaning does with the name, phone, email, suburb, message and photos you send through our quote forms.</p>
 <h2>What you send</h2>
