@@ -15,8 +15,26 @@ export default defineConfig({
         about: resolve(__dirname, "about/index.html"),
         contact: resolve(__dirname, "contact/index.html"),
         privacy: resolve(__dirname, "privacy/index.html"),
+        thanks: resolve(__dirname, "thanks/index.html"),
         notfound: resolve(__dirname, "404.html"),
       },
     },
   },
+  plugins: [
+    {
+      name: "absolute-404",
+      apply: "build",
+      transformIndexHtml: {
+        order: "post",
+        handler(html, ctx) {
+          const file = String(ctx.filename || ctx.path || "").replace(/\\/g, "/");
+          if (!file.endsWith("/404.html") && file !== "404.html") return html;
+          return html
+            .replaceAll('="./', '="/dons-outdoor-cleaning/')
+            .replaceAll(", ./", ", /dons-outdoor-cleaning/")
+            .replaceAll('="/dons-outdoor-cleaning/"', '="/dons-outdoor-cleaning/"');
+        },
+      },
+    },
+  ],
 });

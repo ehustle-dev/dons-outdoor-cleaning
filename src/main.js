@@ -106,7 +106,6 @@ if (serviceParam && document.body.dataset.page === "contact") {
   });
 }
 
-const EMAIL = "donsoutdoorcleaning2017@gmail.com";
 const PHONE_PRETTY = "0428 652 356";
 
 function digits(value) {
@@ -164,95 +163,19 @@ function validate(form) {
   return ok;
 }
 
-function selectedServices(form) {
-  return [...form.querySelectorAll('input[name="service"]:checked')].map((input) => input.value);
-}
-
-function mailto(form) {
-  const data = new FormData(form);
-  const lines = [
-    `Name: ${data.get("name") || ""}`,
-    `Phone: ${data.get("phone") || ""}`,
-    `Suburb: ${data.get("suburb") || ""}`,
-    `Email: ${data.get("email") || ""}`,
-    `What needs doing: ${selectedServices(form).join(", ")}`,
-    `Page: ${data.get("page") || ""}`,
-    "",
-    String(data.get("message") || ""),
-  ];
-  if (form.querySelector('input[type="file"]')) {
-    lines.push("", `Photos: please text them to ${PHONE_PRETTY}.`);
-  }
-  const subject = "Free quote request from the website";
-  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-}
-
-function showStatus(form, kind) {
-  const status = form.querySelector(".form-status");
-  const body = form.querySelector(".form-body");
-  if (body) body.hidden = true;
-  if (!status) return;
-  status.hidden = false;
-  if (kind === "ok") {
-    status.innerHTML = `<h2>Got it, thanks.</h2><p>Your job's come through to us. We'll be in touch to talk it over. If it's easier, ring or text <a href="tel:0428652356">${PHONE_PRETTY}</a>.</p>`;
-    return;
-  }
-  if (kind === "mail") {
-    status.innerHTML = `<h2>Nearly there.</h2><p>Your email app should open with the quote ready to send. If nothing opens, ring or text <a href="tel:0428652356">${PHONE_PRETTY}</a>, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
-    return;
-  }
-  status.innerHTML = `<p>That didn't send, sorry. Ring or text us on <a href="tel:0428652356">${PHONE_PRETTY}</a>, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
-}
-
-async function tryEndpoint(form) {
-  const data = new FormData(form);
-  const services = selectedServices(form);
-  data.delete("service");
-  services.forEach((value) => data.append("service", value));
-  if ([...data.keys()].some((key) => key === "photos" && data.get("photos") instanceof File && data.get("photos").size === 0)) {
-    data.delete("photos");
-  }
-  const response = await fetch("/", {
-    method: "POST",
-    body: data,
-  });
-  const type = response.headers.get("content-type") || "";
-  return response.ok && !type.includes("text/html");
-}
-
 document.querySelectorAll("form.quote-form").forEach((form) => {
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (form.querySelector('[name="bot-field"]')?.value) {
-      showStatus(form, "ok");
+  form.addEventListener("submit", (event) => {
+    const honey = form.querySelector('[name="_honey"]');
+    if (honey?.value) {
+      event.preventDefault();
       return;
     }
     if (!validate(form)) {
+      event.preventDefault();
       form.querySelector(".has-err input, .has-err textarea")?.focus();
       return;
     }
     const button = form.querySelector('[type="submit"]');
-    const label = button?.textContent;
-    if (button) {
-      button.disabled = true;
-      button.textContent = "Sending...";
-    }
-    try {
-      const sent = await tryEndpoint(form);
-      if (sent) {
-        showStatus(form, "ok");
-        return;
-      }
-      mailto(form);
-      showStatus(form, "mail");
-    } catch {
-      mailto(form);
-      showStatus(form, "mail");
-    } finally {
-      if (button && !form.querySelector(".form-body")?.hidden) {
-        button.disabled = false;
-        button.textContent = label;
-      }
-    }
+    if (button) button.textContent = "Sending...";
   });
 });
