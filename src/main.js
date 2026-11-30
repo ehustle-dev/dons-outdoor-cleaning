@@ -1,11 +1,7 @@
 import "./styles.css";
 
-const root = document.documentElement;
-root.classList.add("js");
-
 const header = document.querySelector(".site-header");
 const toggle = document.querySelector(".nav-toggle");
-const mob = document.querySelector(".mob-nav");
 const drop = document.querySelector(".nav-drop");
 
 function setMenu(open) {
@@ -14,25 +10,22 @@ function setMenu(open) {
   document.body.classList.toggle("nav-open", open);
   toggle.setAttribute("aria-expanded", open ? "true" : "false");
   toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  const word = header.querySelector(".menu-word");
-  if (word) word.textContent = open ? "Close" : "Menu";
 }
 
 toggle?.addEventListener("click", () => {
   setMenu(!header.classList.contains("is-open"));
 });
-header?.querySelector(".menu-word")?.addEventListener("click", () => toggle?.click());
 
-mob?.querySelectorAll("a").forEach((link) => {
+header?.querySelectorAll(".mob-nav a").forEach((link) => {
   link.addEventListener("click", () => setMenu(false));
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    setMenu(false);
-    drop?.classList.remove("is-open");
-    drop?.querySelector("button")?.setAttribute("aria-expanded", "false");
-  }
+  if (event.key !== "Escape") return;
+  setMenu(false);
+  if (!drop) return;
+  drop.classList.remove("is-open");
+  drop.querySelector("button")?.setAttribute("aria-expanded", "false");
 });
 
 drop?.querySelector("button")?.addEventListener("click", (event) => {
@@ -47,90 +40,74 @@ document.addEventListener("click", (event) => {
   }
 });
 
-const onScroll = () => {
-  header?.classList.toggle("is-scrolled", window.scrollY > 8);
-};
+const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 8);
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
 
-const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const washers = document.querySelectorAll(".pass, .sound, .comes");
-const markWashed = (node) => node.classList.add("is-washed");
-if (motion) {
-  washers.forEach(markWashed);
-  document.querySelectorAll(".reveal").forEach((node) => node.classList.add("is-in"));
+document.querySelectorAll(".hero.pass").forEach((el) => {
+  if (reduce) {
+    el.classList.add("is-washed");
+    return;
+  }
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => el.classList.add("is-washed"));
+  });
+});
+
+const washTargets = document.querySelectorAll(".quote-strip, .sound");
+const mark = (node) => node.classList.add("is-washed");
+
+if (reduce) {
+  washTargets.forEach(mark);
 } else if ("IntersectionObserver" in window) {
-  const washObserver = new IntersectionObserver(
+  const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
-          markWashed(entry.target);
-          washObserver.unobserve(entry.target);
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+          mark(entry.target);
+          observer.unobserve(entry.target);
         }
       });
     },
-    { threshold: [0.2, 0.5] }
+    { threshold: [0.35, 0.6] }
   );
-  requestAnimationFrame(() => {
-    washers.forEach((node) => {
-      const box = node.getBoundingClientRect();
-      const visible = box.top < window.innerHeight * 0.85 && box.bottom > 40;
-      if (visible) markWashed(node);
-      else washObserver.observe(node);
-    });
+  washTargets.forEach((node) => {
+    const box = node.getBoundingClientRect();
+    const visible = box.top < window.innerHeight * 0.65 && box.bottom > 0;
+    if (visible) mark(node);
+    else observer.observe(node);
   });
-
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry, index) => {
-        if (!entry.isIntersecting) return;
-        entry.target.style.transitionDelay = `${Math.min(index, 4) * 60}ms`;
-        entry.target.classList.add("is-in");
-        revealObserver.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.15 }
-  );
-  document.querySelectorAll(".reveal").forEach((node) => revealObserver.observe(node));
 } else {
-  washers.forEach((node) => node.classList.add("is-washed"));
-  document.querySelectorAll(".reveal").forEach((node) => node.classList.add("is-in"));
+  washTargets.forEach(mark);
 }
 
-const dock = document.querySelector(".dock");
-const forms = document.querySelectorAll("form.quote-form, form.quick-form");
-if (dock && forms.length && "IntersectionObserver" in window) {
+const dockForms = document.querySelectorAll("form");
+if (dockForms.length && "IntersectionObserver" in window) {
+  const seen = new Set();
   const dockObserver = new IntersectionObserver(
     (entries) => {
-      const any = entries.some((entry) => entry.isIntersecting);
-      document.body.classList.toggle("dock-hide", any);
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) seen.add(entry.target);
+        else seen.delete(entry.target);
+      });
+      document.body.classList.toggle("form-in-view", seen.size > 0);
     },
-    { threshold: 0.15 }
+    { threshold: 0.2 }
   );
-  forms.forEach((form) => dockObserver.observe(form));
+  dockForms.forEach((form) => dockObserver.observe(form));
 }
 
-const params = new URLSearchParams(window.location.search);
-const service = params.get("service");
-if (service) {
+const serviceParam = new URLSearchParams(window.location.search).get("service");
+if (serviceParam && document.body.dataset.page === "contact") {
   document.querySelectorAll('input[name="service"]').forEach((input) => {
-    if (input.value === service) input.checked = true;
-  });
-  document.querySelectorAll('select[name="service"]').forEach((select) => {
-    if ([...select.options].some((option) => option.value === service)) select.value = service;
+    if (input.value === serviceParam) input.checked = true;
   });
 }
 
-const MESSAGES = {
-  name: "Please add your name.",
-  phoneMissing: "We'll need a number to ring you back on.",
-  phoneShort: "That number looks a digit short. Mind checking it?",
-  email: "That email doesn't look quite right.",
-  suburb: "Which suburb is the job in?",
-  photoBig: "That photo's a bit big. Try a smaller one, or text it to 0428 652 356.",
-  photoType: "That file won't open for us. A phone photo (JPG or PNG) works best.",
-};
+const EMAIL = "donsoutdoorcleaning2017@gmail.com";
+const PHONE_PRETTY = "0428 652 356";
 
 function digits(value) {
   return (value || "").replace(/\D/g, "");
@@ -138,132 +115,144 @@ function digits(value) {
 
 function validate(form) {
   let ok = true;
-  form.querySelectorAll(".err").forEach((node) => {
-    node.textContent = "";
-    node.hidden = true;
-  });
+  const data = new FormData(form);
 
-  const name = form.querySelector('[name="name"]');
-  const phone = form.querySelector('[name="phone"]');
-  const email = form.querySelector('[name="email"]');
-  const suburb = form.querySelector('[name="suburb"]');
-  const photos = form.querySelector('[name="photos"]');
-
-  const show = (field, message) => {
-    ok = false;
-    const err = form.querySelector(`[data-for="${field}"]`);
-    if (err) {
-      err.textContent = message;
-      err.hidden = false;
-    }
+  const set = (name, message) => {
+    const field = form.querySelector(`[data-field="${name}"]`);
+    const err = form.querySelector(`[data-for="${name}"]`);
+    if (field) field.classList.toggle("has-err", Boolean(message));
+    if (err) err.textContent = message || "";
+    const input = form.querySelector(`[name="${name}"]`);
+    if (input) input.setAttribute("aria-invalid", message ? "true" : "false");
+    if (message) ok = false;
   };
 
-  if (name && !name.value.trim()) show("name", MESSAGES.name);
-  if (phone) {
-    if (!phone.value.trim()) show("phone", MESSAGES.phoneMissing);
-    else if (digits(phone.value).length < 8) show("phone", MESSAGES.phoneShort);
-  }
-  if (email && email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
-    show("email", MESSAGES.email);
-  }
-  if (suburb && !suburb.value.trim()) show("suburb", MESSAGES.suburb);
-  if (photos?.files?.length) {
-    for (const file of photos.files) {
-      const type = (file.type || "").toLowerCase();
-      const allowed = ["image/jpeg", "image/png", "image/webp"];
-      if (type && !allowed.includes(type)) {
-        show("photos", MESSAGES.photoType);
+  const name = String(data.get("name") || "").trim();
+  set("name", name ? "" : "Please add your name.");
+
+  const phone = String(data.get("phone") || "").trim();
+  if (!phone) set("phone", "We'll need a number to ring you back on.");
+  else if (digits(phone).length < 8) set("phone", "That number looks a digit short. Mind checking it?");
+  else set("phone", "");
+
+  const suburb = String(data.get("suburb") || "").trim();
+  set("suburb", suburb ? "" : "Which suburb is the job in?");
+
+  const email = String(data.get("email") || "").trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) set("email", "That email doesn't look quite right.");
+  else set("email", "");
+
+  const files = form.querySelector('input[type="file"]')?.files;
+  if (files && files.length) {
+    const allowed = ["image/jpeg", "image/png", "image/webp"];
+    let message = "";
+    for (const file of files) {
+      if (file.size > 8 * 1024 * 1024) {
+        message = `That photo's a bit big. Try a smaller one, or text it to ${PHONE_PRETTY}.`;
         break;
       }
-      if (file.size > 5 * 1024 * 1024) {
-        show("photos", MESSAGES.photoBig);
+      if (file.type && !allowed.includes(file.type)) {
+        message = "That file won't open for us. A phone photo (JPG or PNG) works best.";
         break;
       }
     }
+    set("photos", message);
+  } else {
+    set("photos", "");
   }
+
   return ok;
 }
 
-function fieldValue(data, key) {
-  const values = data.getAll(key).filter((value) => typeof value === "string" && value.trim());
-  return values.join(", ");
+function selectedServices(form) {
+  return [...form.querySelectorAll('input[name="service"]:checked')].map((input) => input.value);
 }
 
-function mailtoLink(data) {
+function mailto(form) {
+  const data = new FormData(form);
   const lines = [
-    `Name: ${fieldValue(data, "name")}`,
-    `Phone: ${fieldValue(data, "phone")}`,
-    `Email: ${fieldValue(data, "email") || "-"}`,
-    `Suburb: ${fieldValue(data, "suburb")}`,
-    `What needs doing: ${fieldValue(data, "service") || "-"}`,
-    `Page: ${fieldValue(data, "page")}`,
+    `Name: ${data.get("name") || ""}`,
+    `Phone: ${data.get("phone") || ""}`,
+    `Suburb: ${data.get("suburb") || ""}`,
+    `Email: ${data.get("email") || ""}`,
+    `What needs doing: ${selectedServices(form).join(", ")}`,
+    `Page: ${data.get("page") || ""}`,
     "",
-    fieldValue(data, "message"),
+    String(data.get("message") || ""),
   ];
-  const subject = encodeURIComponent("Free quote from the website");
-  const body = encodeURIComponent(lines.join("\n").slice(0, 1800));
-  return `mailto:donsoutdoorcleaning2017@gmail.com?subject=${subject}&body=${body}`;
+  if (form.querySelector('input[type="file"]')) {
+    lines.push("", `Photos: please text them to ${PHONE_PRETTY}.`);
+  }
+  const subject = "Free quote request from the website";
+  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 }
 
-function replaceForm(form, html) {
-  const note = document.createElement("div");
-  note.className = "form-success";
-  note.setAttribute("role", "status");
-  note.innerHTML = html;
-  form.replaceWith(note);
+function showStatus(form, kind) {
+  const status = form.querySelector(".form-status");
+  const body = form.querySelector(".form-body");
+  if (body) body.hidden = true;
+  if (!status) return;
+  status.hidden = false;
+  if (kind === "ok") {
+    status.innerHTML = `<h2>Got it, thanks.</h2><p>Your job's come through to us. We'll be in touch to talk it over. If it's easier, ring or text <a href="tel:0428652356">${PHONE_PRETTY}</a>.</p>`;
+    return;
+  }
+  if (kind === "mail") {
+    status.innerHTML = `<h2>Nearly there.</h2><p>Your email app should open with the quote ready to send. If nothing opens, ring or text <a href="tel:0428652356">${PHONE_PRETTY}</a>, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
+    return;
+  }
+  status.innerHTML = `<p>That didn't send, sorry. Ring or text us on <a href="tel:0428652356">${PHONE_PRETTY}</a>, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
 }
 
-forms.forEach((form) => {
+async function tryEndpoint(form) {
+  const data = new FormData(form);
+  const services = selectedServices(form);
+  data.delete("service");
+  services.forEach((value) => data.append("service", value));
+  if ([...data.keys()].some((key) => key === "photos" && data.get("photos") instanceof File && data.get("photos").size === 0)) {
+    data.delete("photos");
+  }
+  const response = await fetch("/", {
+    method: "POST",
+    body: data,
+  });
+  const type = response.headers.get("content-type") || "";
+  return response.ok && !type.includes("text/html");
+}
+
+document.querySelectorAll("form.quote-form").forEach((form) => {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (form.querySelector('[name="bot-field"]')?.value) {
-      replaceForm(form, "<h3>Got it, thanks.</h3>");
+      showStatus(form, "ok");
       return;
     }
-    if (!validate(form)) return;
+    if (!validate(form)) {
+      form.querySelector(".has-err input, .has-err textarea")?.focus();
+      return;
+    }
     const button = form.querySelector('[type="submit"]');
     const label = button?.textContent;
     if (button) {
       button.disabled = true;
       button.textContent = "Sending...";
     }
-    const data = new FormData(form);
-    const body = new URLSearchParams();
-    for (const [key, value] of data.entries()) {
-      if (value instanceof File) continue;
-      body.append(key, value);
-    }
-    let sent = false;
     try {
-      const response = await fetch(form.getAttribute("action") || "/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: body.toString(),
-      });
-      const type = response.headers.get("content-type") || "";
-      sent = response.ok && !type.includes("text/html");
+      const sent = await tryEndpoint(form);
+      if (sent) {
+        showStatus(form, "ok");
+        return;
+      }
+      mailto(form);
+      showStatus(form, "mail");
     } catch {
-      sent = false;
+      mailto(form);
+      showStatus(form, "mail");
+    } finally {
+      if (button && !form.querySelector(".form-body")?.hidden) {
+        button.disabled = false;
+        button.textContent = label;
+      }
     }
-    if (sent) {
-      replaceForm(
-        form,
-        "<h3>Got it, thanks.</h3><p>Your job's come through to us. We'll be in touch <span class=\"mark\">[CONFIRM: response time]</span> to talk it over. If it's easier, ring or text <a href=\"tel:+61428652356\">0428 652 356</a>.</p>"
-      );
-      return;
-    }
-    const mail = mailtoLink(data);
-    const photos = form.querySelector('[name="photos"]');
-    const photoNote = photos?.files?.length
-      ? " Text any photos to 0428 652 356."
-      : "";
-    if (button) {
-      button.disabled = false;
-      button.textContent = label;
-    }
-    replaceForm(
-      form,
-      `<p>That didn't send, sorry. Ring or text us on <a href="tel:+61428652356">0428 652 356</a>, or <a href="${mail}">email donsoutdoorcleaning2017@gmail.com</a>.${photoNote}</p>`
-    );
   });
 });
