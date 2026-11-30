@@ -135,7 +135,7 @@ function sound(h2, items, light = true) {
 }
 
 function suits(good, care, light = true) {
-  const list = (items) => `<ul class="ticks">${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+  const list = (items) => `<ul class="ticks">${items.map((item) => `<li><span>${item}</span></li>`).join("")}</ul>`;
   const tone = light ? " section--light suits-band" : "";
   return `<section class="section${tone}"><div class="wrap"><h2>What it suits</h2><div class="suits"><div><h3>Good for</h3>${list(good)}</div><div><h3>Take care with</h3>${list(care)}</div></div></div></section>`;
 }
@@ -285,7 +285,7 @@ ${steps("How a job goes", [
   ["Walk-through.", "We look at it together and tell you how long to keep off it and how to keep it looking good."],
 ])}
 ${maintain("The Coast grows mould and black film back, and a regular clean keeps it in check.", p)}
-<section class="section section--light"><div class="wrap"><h2>Where the jobs are</h2><div class="area-grid"><a href="${p}service-areas/#central-coast"><strong>Central Coast</strong><span>Home base. Most driveways, walls and garage floors.</span></a><a href="${p}service-areas/#newcastle"><strong>Newcastle</strong><span>Up the M1. Ring first and we'll say if we can get there.</span></a><a href="${p}service-areas/#northern-sydney"><strong>Northern Sydney</strong><span>Down the freeway for the same four jobs.</span></a></div><p class="more-link"><a href="${p}service-areas/">See the suburbs →</a></p></div></section>
+<section class="section"><div class="wrap"><h2>Where the jobs are</h2><div class="area-grid"><a href="${p}service-areas/#central-coast"><strong>Central Coast</strong><span>Home base. Most driveways, walls and garage floors.</span></a><a href="${p}service-areas/#newcastle"><strong>Newcastle</strong><span>Up the M1. Ring first and we'll say if we can get there.</span></a><a href="${p}service-areas/#northern-sydney"><strong>Northern Sydney</strong><span>Down the freeway for the same four jobs.</span></a></div><p class="more-link"><a href="${p}service-areas/">See the suburbs →</a></p></div></section>
 ${faq("Good questions", [
   ["Do you give free quotes?", "<p>Yes. Send us a few photos and your suburb, or give us a ring, and we'll give you a free quote. No obligation.</p>"],
   ["What areas do you cover?", `<p>The Central Coast, Newcastle and Northern Sydney. If you're not sure we cover your suburb, call and ask. There's more on the <a href="${p}service-areas/">service areas page</a>.</p>`],
@@ -327,7 +327,7 @@ ${steps("How we do it", [
 ])}
 ${suits(
   ["Concrete driveways", "Front paths and side passages", "Patios and entertaining areas", "Pavers", "Brick paving and steps", "Brickwork"],
-  ["Render and painted walls (see <a href=\"" + p + "mould-removal/\">Walls & render</a>)", "Soft, old or crumbling pavers", "Sandstone"],
+  ["Render and painted walls (see <a href=\"" + p + "mould-removal/\">Walls &amp; render</a>)", "Soft, old or crumbling pavers", "Sandstone"],
 )}
 ${maintain("A driveway under trees goes green again, and a regular clean is a quicker job than a big one.", p)}
 ${faq("Driveway questions", [
@@ -519,23 +519,17 @@ function areas() {
   const main = `
 ${hero({
   angle: "1deg",
-  h1: "Coast, Newcastle, Northern Sydney.",
+  h1: "Central Coast, Newcastle<br>and Northern Sydney.",
   lead: "Pressure cleaning, mould removal, sealing and epoxy, from a base on the Central Coast.",
   formHtml: form({ prefix: p, page: "service-areas", heading: "Is my suburb covered?", suburbFirst: true, hero: true }),
 })}
-<section class="section"><div class="wrap areas-split">
-<figure class="coast"><figcaption class="vh">Diagram of the three service regions from north to south: Newcastle, the Central Coast, and Northern Sydney.</figcaption>
-<svg class="coast__line" viewBox="0 0 80 640" preserveAspectRatio="none" aria-hidden="true"><path d="M53 28 L53 608" fill="none" stroke="#012556" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-<a class="coast__stop coast__stop--n" href="#newcastle"><span class="coast__dot" aria-hidden="true"></span>Newcastle</a>
-<a class="coast__stop coast__stop--c" href="#central-coast"><span class="coast__dot coast__dot--lg" aria-hidden="true"></span>Central Coast</a>
-<a class="coast__stop coast__stop--s" href="#northern-sydney"><span class="coast__dot" aria-hidden="true"></span>Northern Sydney</a>
-</figure>
-<div class="areas-copy">
-<article class="region" id="central-coast"><h2>Central Coast</h2><p>Home base, and where most of our driveways, walls and garage floors are.</p>${subs(coast)}</article>
-<article class="region" id="newcastle"><h2>Newcastle</h2><p>Up the M1 for driveways, mouldy walls and garage floors. Ring first and we'll tell you straight if we can get there.</p>${subs(newcastle)}</article>
-<article class="region" id="northern-sydney"><h2>Northern Sydney</h2><p>Down the freeway for pressure cleaning, sealing, mould removal and epoxy.</p>${subs(north)}</article>
+<section class="section"><div class="wrap">
+<div class="areas-board">
+<article class="region-row" id="newcastle"><a class="region-label" href="#newcastle"><span class="dot" aria-hidden="true"></span>Newcastle</a><div><h2>Newcastle</h2><p>Up the M1 for driveways, mouldy walls and garage floors. Ring first and we'll tell you straight if we can get there.</p>${subs(newcastle)}</div></article>
+<article class="region-row" id="central-coast"><a class="region-label" href="#central-coast"><span class="dot dot--lg" aria-hidden="true"></span>Central Coast</a><div><h2>Central Coast</h2><p>Home base, and where most of our driveways, walls and garage floors are.</p>${subs(coast)}</div></article>
+<article class="region-row" id="northern-sydney"><a class="region-label" href="#northern-sydney"><span class="dot" aria-hidden="true"></span>Northern Sydney</a><div><h2>Northern Sydney</h2><p>Down the freeway for pressure cleaning, sealing, mould removal and epoxy.</p>${subs(north)}</div></article>
+</div>
 <p class="closer">Not sure we reach you? <a href="tel:0428652356">Call and ask.</a></p>
-</div></div>
 <figure class="areas-photo"><div class="frame frame--21x9">${picture({ prefix: p, base: "images/photos/driveway-pressure-clean-closeup-3x2", widths: [1600, 1200, 800], width: 1600, height: 1066, alt: closeAlt, sizes: "100vw" })}</div><figcaption class="caption wrap">A driveway clean on the Coast: one bright stripe through the dark concrete.</figcaption></figure>
 </section>
 ${faq("Getting to you", [
