@@ -498,7 +498,7 @@ ${hero({
   lead: "We wash the outside walls of your house at low pressure, so the grime, cobwebs and grey film come off and the paint stays on.",
   formHtml: form({ prefix: p, page: "house-soft-wash", heading: "Free quote for your house wash", selected: "soft-wash", hero: true }),
 })}
-<section class="section"><div class="wrap split"><div class="prose"><h2>Soft, not blasted</h2><p>A house isn't a driveway. Paint, render, window seals and flyscreens don't like a high pressure jet, so a soft wash puts the cleaning wash on at low pressure, lets it do the work, then rinses it off gently. The grime comes off and the paint stays on.</p><p>It's for the outside walls of the house: render, brick, painted walls and cladding, the cobwebs under the eaves, and the grey and green film that builds up on the Coast. If one wall is black with mould, we'll treat that patch properly while we're there.</p><p>We wash the walls, eaves and windows from the gutters down.</p></div><figure class="shot"><div class="frame frame--3x2">${jobPic(p, "nusm-12-wall-3x2", [1600, 1200, 800], 1600, 1067, wallMidAlt, { eager: true, sizes: "(max-width: 860px) 100vw, 46vw" })}</div><figcaption class="caption">Don's job: a block retaining wall halfway through a clean, grey on the left and clean on the right. It's a garden wall, not a house wash, and it shows the difference one clean makes.</figcaption></figure></div></section>
+<section class="section"><div class="wrap split"><div class="prose"><h2>Soft, not blasted</h2><p>A house isn't a driveway. Paint, render, window seals and flyscreens don't like a high pressure jet, so a soft wash puts the cleaning wash on at low pressure, lets it do the work, then rinses it off gently. The grime comes off and the paint stays on.</p><p>It's for the outside walls of the house: render, brick, painted walls and cladding, the cobwebs under the eaves, and the grey and green film that builds up on the Coast. If one wall is black with mould, we'll treat that patch properly while we're there.</p><p>It is not roof cleaning. We wash the walls, eaves and windows, and we don't do roofs.</p></div><figure class="shot"><div class="frame frame--3x2">${jobPic(p, "nusm-12-wall-3x2", [1600, 1200, 800], 1600, 1067, wallMidAlt, { eager: true, sizes: "(max-width: 860px) 100vw, 46vw" })}</div><figcaption class="caption">Don's job: a block retaining wall halfway through a clean, grey on the left and clean on the right. It's a garden wall, not a house wash, and it shows the difference one clean makes.</figcaption></figure></div></section>
 ${sound("Sound like your house?", ["Grey film over the paint", "Cobwebs and spider marks under the eaves", "Green streaks down the shady side", "Dirt splash along the bottom of the walls", "Salt haze on the side facing the water", "Dusty window frames and flyscreens", "Selling soon, or the house is going on the market", "You'd rather wash it than paint it"])}
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How we do it", [
@@ -827,10 +827,10 @@ function thanks() {
 ${hero({
   angle: "0deg",
   centre: true,
-  h1: "Got it, thanks.",
-  lead: "Your job's come through to us. We'll be in touch to talk it over.",
+  h1: "Thanks, your job's come through.",
+  lead: "We'll be in touch, and if it's easier you can ring or text 0428 652 356.",
 })}
-<section class="section"><div class="wrap thanks-next"><p>If it's easier, ring or text <a href="tel:0428652356">0428 652 356</a>.</p><p class="more-link"><a href="${p}">Back to the home page →</a> · <a href="${p}our-work/">See before and after photos →</a></p></div></section>`;
+<section class="section"><div class="wrap thanks-next"><p class="more-link"><a href="${p}">Back to the home page →</a> · <a href="${p}our-work/">See before and after photos →</a></p></div></section>`;
   write("thanks/index.html", doc({
     prefix: p,
     path: "/thanks/",
@@ -838,7 +838,6 @@ ${hero({
     nav: "",
     bodyClass: "page-thanks",
     title: "Thanks | Don's Outdoor Cleaning",
-    description: "Your quote request has come through to Don's Outdoor Cleaning. We'll be in touch.",
     noindex: true,
     quoteTo: `${p}contact/`,
     main,
