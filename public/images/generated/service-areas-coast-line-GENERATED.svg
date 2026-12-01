@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 640" width="420" height="640" role="img" aria-labelledby="ct">
+<title id="ct">Diagram of the three service regions from north to south: Newcastle, the Central Coast, and Northern Sydney.</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Recursive:CASL,wght@0..1,400..800&amp;display=swap");
+.r{font-family:Recursive,system-ui,sans-serif;font-weight:800;font-size:24px;fill:#012556}
+.n{font-family:Recursive,system-ui,sans-serif;font-weight:400;font-variation-settings:"CASL" 1;font-size:20px;fill:#345178}</style>
+<path d="M60 30 C 84 120, 36 170, 60 250 S 36 400, 60 470 S 84 560, 60 615" fill="none" stroke="#012556" stroke-width="3" stroke-linecap="round"/>
+<a href="#newcastle"><circle cx="60" cy="110" r="10" fill="#012556"/><text class="r" x="92" y="104">Newcastle</text><text class="r" x="92" y="134" opacity="0"></text></a>
+<a href="#central-coast"><circle cx="58" cy="330" r="15" fill="#012556"/><text class="r" x="92" y="338">Central Coast</text><text class="n" x="94" y="370" transform="rotate(-1.5 94 370)">home base</text></a>
+<a href="#northern-sydney"><circle cx="62" cy="545" r="10" fill="#012556"/><text class="r" x="92" y="553">Northern Sydney</text></a>
+</svg>

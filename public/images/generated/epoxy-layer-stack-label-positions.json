@@ -1,0 +1,57 @@
+[
+ {
+  "label": "concrete",
+  "x": 504,
+  "y_centre": 238.0,
+  "layer_box": [
+   24,
+   214,
+   446,
+   48
+  ]
+ },
+ {
+  "label": "prep",
+  "x": 470,
+  "y_centre": 190.0,
+  "layer_box": [
+   36,
+   166,
+   400,
+   48
+  ]
+ },
+ {
+  "label": "base coat",
+  "x": 436,
+  "y_centre": 142.0,
+  "layer_box": [
+   48,
+   118,
+   354,
+   48
+  ]
+ },
+ {
+  "label": "flake",
+  "x": 402,
+  "y_centre": 94.0,
+  "layer_box": [
+   60,
+   70,
+   308,
+   48
+  ]
+ },
+ {
+  "label": "top coat",
+  "x": 368,
+  "y_centre": 46.0,
+  "layer_box": [
+   72,
+   22,
+   262,
+   48
+  ]
+ }
+]

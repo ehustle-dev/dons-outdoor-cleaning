@@ -163,6 +163,18 @@ function validate(form) {
   return ok;
 }
 
+document.querySelectorAll("[data-ba-slider]").forEach((slider) => {
+  const range = slider.querySelector(".ba-slider__range");
+  if (!range) return;
+  const setPos = (value) => {
+    const pos = Math.max(0, Math.min(100, Number(value)));
+    slider.style.setProperty("--pos", `${pos}%`);
+    range.value = String(pos);
+  };
+  setPos(range.value || 50);
+  range.addEventListener("input", () => setPos(range.value));
+});
+
 document.querySelectorAll("form.quote-form").forEach((form) => {
   form.addEventListener("submit", (event) => {
     event.preventDefault();

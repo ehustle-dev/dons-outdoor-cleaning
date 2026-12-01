@@ -241,7 +241,7 @@ ${opts.noindex ? '<meta name="robots" content="noindex">' : ""}
 <meta property="og:type" content="website">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${SITE}/images/social/${opts.og || "og-image-1200x630.jpg"}">
-<meta property="og:image:alt" content="${opts.ogAlt || "Before and after outdoor cleaning on a Central Coast home."}">
+<meta property="og:image:alt" content="${opts.ogAlt || ogHomeAlt}">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${prefix}favicon.ico" sizes="any">
@@ -278,45 +278,79 @@ const homeDriveAlt = "A sloping exposed aggregate driveway mid-clean, with two d
 const courtyardBeforeAlt = "A sunken concrete courtyard mid-clean: the slab is wet and dark with grime, the block retaining walls are stained dark along the top, and a hose lies across the slab. Agaves and palms grow above the walls.";
 const courtyardAfterAlt = "The same courtyard after cleaning: a pale, even concrete slab, clean block retaining walls, palms and agaves above, and a brick house with a timber deck behind.";
 const wallMidAlt = "A retaining wall of sandstone-coloured blocks below a hedge: the left half is dark grey with grime, the right half is clean and golden, and a pressure cleaner wand and hose lie on the lawn in front.";
+const ogHomeAlt = "A sloping exposed aggregate driveway mid-clean, with dark wet stripes running up to a brick house with two garage doors.";
+const ogWallAlt = "A retaining wall of sandstone-coloured blocks, grey with grime on the left and clean on the right.";
+const ogSealAlt = "A stamped concrete driveway colour sealed in terracotta, curving past the lawn to a garage door.";
+const ogEpoxyAlt = "A grey and white flake epoxy garage floor running back to a small set of white steps.";
+const ogWorkAlt = "A clean concrete courtyard with block retaining walls, palms and a brick house behind.";
+const sealBeforeAlt = "A faded salmon-pink stamped concrete driveway with a curved edge, lawn on both sides, a white gate on the left and a garage door behind.";
+const sealAfterAlt = "The same stamped driveway after a colour seal, now an even, deeper terracotta, curving past the lawn to the garage door.";
+const paleBeforeAlt = "A long concrete driveway with blotchy pink patches, white pebbles along a cream fence on the left, a green wheelie bin, and two-storey units on the right.";
+const paleAfterAlt = "The same driveway finished in an even pale grey coat, with the pebbles, the green bin and the units still in place.";
+const epoxyBeforeAlt = "A bare concrete garage floor with dark patches and stains, a paint tin in the middle, metal shelves of stored gear on the left and white stairs at the back.";
+const epoxyBaseAlt = "The same garage floor after a smooth grey base coat, with the shelves still along the left wall and white doors at the back.";
+const epoxyFinishedAlt = "The finished garage floor: grey and white flake epoxy running back to a small set of white steps.";
+const charcoalPatioAlt = "A long covered patio with a charcoal herringbone-pattern concrete floor beside a brick house, garden beds and a green bin on the right, and outdoor chairs in the sun beyond.";
 
-function jobPic(prefix, slug, widths, w, h, alt, opts = {}) {
-  return picture({ prefix, base: `images/photos/jobs/${slug}`, widths, width: w, height: h, alt, ...opts });
+function assetPic(prefix, path, widths, w, h, alt, opts = {}) {
+  return picture({ prefix, base: `images/${path}`, widths, width: w, height: h, alt, ...opts });
 }
 
-function workFrame(prefix, slug, tag, ratio, widths, w, h, alt, eager) {
-  return `<figure class="shot"><div class="frame frame--${ratio}">${jobPic(prefix, slug, widths, w, h, alt, { eager })}</div>${tag ? `<span class="tag">${tag}</span>` : ""}</figure>`;
+function workFrame(prefix, path, tag, ratio, widths, w, h, alt, eager, frameClass = "") {
+  const extra = frameClass ? ` ${frameClass}` : "";
+  return `<figure class="shot"><div class="frame frame--${ratio}${extra}">${assetPic(prefix, path, widths, w, h, alt, { eager })}</div>${tag ? `<span class="tag">${tag}</span>` : ""}</figure>`;
+}
+
+function baSlider(prefix, beforePath, afterPath, widths, w, h, beforeAlt, afterAlt, opts = {}) {
+  const sizes = opts.sizes || "(max-width: 680px) 100vw, 680px";
+  const before = assetPic(prefix, beforePath, widths, w, h, beforeAlt, { eager: opts.eager, sizes });
+  const after = assetPic(prefix, afterPath, widths, w, h, afterAlt, { eager: opts.eager, sizes });
+  return `<div class="ba-slider" data-ba-slider style="--pos:50%">
+  <div class="ba-slider__frame frame frame--4x5">
+    <div class="ba-slider__layer ba-slider__after">${after}</div>
+    <div class="ba-slider__layer ba-slider__before">${before}</div>
+    <div class="ba-slider__handle" aria-hidden="true"></div>
+    <input class="ba-slider__range" type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+  </div>
+  <div class="ba-slider__tags"><span class="tag">Before</span><span class="tag">After</span></div>
+</div>`;
 }
 
 function workPairCard(h3, caption, prefix, before, after, ratio, widths, w, h) {
-  return `<article class="work-card"><h3>${h3}</h3><div class="ba-pair">${workFrame(prefix, before.slug, before.tag, ratio, widths, w, h, before.alt)}${workFrame(prefix, after.slug, after.tag, ratio, widths, w, h, after.alt)}</div><p class="caption">${caption}</p></article>`;
+  return `<article class="work-card"><h3>${h3}</h3><div class="ba-pair">${workFrame(prefix, before.path, before.tag, ratio, widths, w, h, before.alt)}${workFrame(prefix, after.path, after.tag, ratio, widths, w, h, after.alt)}</div><p class="caption">${caption}</p></article>`;
 }
 
-function workSingle(h3, caption, prefix, slug, ratio, widths, w, h, alt, wide) {
+function workSliderCard(h3, caption, prefix, beforePath, afterPath, widths, w, h, beforeAlt, afterAlt) {
+  return `<article class="work-card"><h3>${h3}</h3>${baSlider(prefix, beforePath, afterPath, widths, w, h, beforeAlt, afterAlt)}<p class="caption">${caption}</p></article>`;
+}
+
+function workSingle(h3, caption, prefix, path, ratio, widths, w, h, alt, wide) {
   const cls = wide ? "work-card work-card--wide" : "work-card";
-  return `<article class="${cls}"><h3>${h3}</h3><figure class="shot"><div class="frame frame--${ratio}">${jobPic(prefix, slug, widths, w, h, alt)}</div></figure><p class="caption">${caption}</p></article>`;
+  return `<article class="${cls}"><h3>${h3}</h3><figure class="shot"><div class="frame frame--${ratio}">${assetPic(prefix, path, widths, w, h, alt)}</div></figure><p class="caption">${caption}</p></article>`;
+}
+
+function epoxySeq(prefix, eagerFirst = false) {
+  return `<div class="epoxy-seq">${workFrame(prefix, "photos/epoxy-sequence-1-slab-before-3x2", "Before", "3x2", [2000, 1600, 1200, 800], 2000, 1333, epoxyBeforeAlt, eagerFirst)}${workFrame(prefix, "photos/epoxy-sequence-2-base-coat-3x2", "Base coat", "3x2", [2000, 1600, 1200, 800], 2000, 1333, epoxyBaseAlt, false)}${workFrame(prefix, "photos/epoxy-sequence-3-flake-finished-3x2", "Finished", "3x2", [1200, 800], 1200, 800, epoxyFinishedAlt, false)}</div>`;
 }
 
 function ourWork() {
   const p = "../";
   const patioBeforeAlt = "Grimy grey-brown square tiles covered in fallen leaves, with pale tactile strips, a drain grate, concrete steps with metal handrails, and a hose and surface cleaner sitting on the tiles.";
   const patioAfterAlt = "The same tiled area clean and dry in warm sand tones, with white tactile strips, metal handrails beside grey steps, and garden beds behind.";
-  const paleBeforeAlt = "A long concrete driveway with blotchy pink patches, white pebbles along a cream fence on the left, a green wheelie bin, and two-storey units on the right.";
-  const paleAfterAlt = "The same driveway finished in an even pale grey coat, with the pebbles, the green bin and the units still in place.";
   const coveredPatioAlt = "A covered patio with an even speckled grey floor in dappled afternoon light, beside red brick walls, a security screen door and a stone step.";
-  const charcoalPatioAlt = "A long covered patio with a charcoal herringbone-pattern concrete floor beside a brick house, garden beds and a green bin on the right, and outdoor chairs in the sun beyond.";
   const paverDriveAlt = "A wide brick-pattern concrete driveway in orange and red tones, running between a two-storey brick house and a neighbour's timber fence, under a cloudy sky.";
   const progressAlt = "A low block retaining wall beside a footpath mid-clean, the far end already brighter, a hose running along the wall, traffic cones on the wet path and a grey building behind.";
   const gallery = `<section class="section"><div class="wrap work-grid">
-${workPairCard("Courtyard slab", "Same place, after one visit. A sunken courtyard, slab and block walls, mid-clean and then finished.", p, { slug: "nusm-09-courtyard-1x1", tag: "Before", alt: courtyardBeforeAlt }, { slug: "nusm-10-courtyard-1x1", tag: "After", alt: courtyardAfterAlt }, "1x1", [1200, 800], 1200, 1200)}
-${workPairCard("Tiled entry", "A tiled entry with steps and handrails. Leaves and grime before, clean and dry after.", p, { slug: "nusm-06-patio", tag: "Before", alt: patioBeforeAlt }, { slug: "nusm-07-patio", tag: "After", alt: patioAfterAlt }, "4x5", [1200, 800], 1200, 1500)}
-${workPairCard("Stamped colour seal", "A faded stamped concrete driveway, then the same driveway colour sealed in terracotta.", p, { slug: "gfg-01-seal", tag: "Before", alt: "A faded salmon-pink stamped concrete driveway with a curved edge, lawn on both sides, a white gate on the left and a garage door behind." }, { slug: "gfg-02-seal", tag: "After", alt: "The same stamped driveway after a colour seal, now an even, deeper terracotta, curving past the lawn to the garage door." }, "4x5", [800, 600], 800, 1000)}
-${workPairCard("Pale grey driveway coat", "A long concrete driveway with blotchy pink patches, then an even pale grey coat.", p, { slug: "nusm-13-pale", tag: "Before", alt: paleBeforeAlt }, { slug: "nusm-14-pale", tag: "After", alt: paleAfterAlt }, "4x5", [1200, 800], 1200, 1500)}
-<article class="work-card work-card--wide"><h3>Epoxy flake garage</h3><div class="epoxy-seq">${workFrame(p, "gfg-05-epoxy", "Before", "3x2", [1600, 1200, 800], 1600, 1067, "A bare concrete garage floor with dark patches and stains, a paint tin in the middle, metal shelves of stored gear on the left and white stairs at the back.", false)}${workFrame(p, "gfg-09-epoxy", "Base coat", "3x2", [1600, 1200, 800], 1600, 1067, "The same garage floor after a smooth grey base coat, with the shelves still along the left wall and the white stairs at the back.", false)}${workFrame(p, "gfg-07-epoxy", "Finished", "3x2", [1200, 800], 1200, 800, "The finished garage floor: grey and white flake epoxy running back to a small set of white steps.", false)}</div><p class="caption">One garage: the bare slab, the base coat, then the finished flake floor.</p></article>
-${workSingle("Retaining wall mid-clean", "Halfway along a block retaining wall. Grey on the left, the block's own colour on the right.", p, "nusm-12-work", "3x2", [1200, 800], 1200, 800, wallMidAlt, false)}
-${workSingle("Driveway mid-clean", "Mid-clean on an exposed aggregate driveway. The dark stripes are the fresh passes, still wet.", p, "nusm-11-work", "4x5", [1200, 800], 1200, 1500, homeDriveAlt, false)}
-<article class="work-card"><h3>Covered patio finishes</h3><div class="ba-pair">${workFrame(p, "nusm-03-covered", "Finished", "3x2", [1200, 800], 1200, 800, coveredPatioAlt, false)}${workFrame(p, "gfg-04-patio-16x9", "Finished", "16x9", [1200, 800], 1200, 675, charcoalPatioAlt, false)}</div><p class="caption">A covered patio with a speckled grey floor, and a charcoal herringbone-pattern patio under a covered area.</p></article>
-${workSingle("Brick-pattern driveway", "A brick-pattern concrete driveway between two houses, finished.", p, "nusm-02-pavers", "4x5", [1200, 800], 1200, 1500, paverDriveAlt, false)}
-${workSingle("On the job", "A block retaining wall and footpath halfway through a clean, cones out.", p, "gfg-08-progress", "3x2", [1600, 1200, 800], 1600, 1067, progressAlt, false)}
+${workPairCard("Courtyard slab", "Same place, after one visit. A sunken courtyard, slab and block walls, mid-clean and then finished.", p, { path: "before-after/courtyard-slab-before-4x5", tag: "Before", alt: courtyardBeforeAlt }, { path: "before-after/courtyard-slab-after-4x5", tag: "After", alt: courtyardAfterAlt }, "4x5", [1200, 800], 1200, 1500)}
+${workPairCard("Tiled entry", "A tiled entry with steps and handrails. Leaves and grime before, clean and dry after.", p, { path: "before-after/tiled-patio-before-4x5", tag: "Before", alt: patioBeforeAlt }, { path: "before-after/tiled-patio-after-4x5", tag: "After", alt: patioAfterAlt }, "4x5", [1600, 1200, 800], 1600, 2000)}
+${workSliderCard("Stamped colour seal", "A faded stamped concrete driveway, then the same driveway colour sealed in terracotta.", p, "before-after/stamped-driveway-colour-seal-before-4x5", "before-after/stamped-driveway-colour-seal-after-4x5", [680, 600, 540], 680, 850, sealBeforeAlt, sealAfterAlt)}
+${workSliderCard("Pale grey driveway coat", "A long concrete driveway with blotchy pink patches, then an even pale grey coat.", p, "before-after/pale-driveway-coat-before-4x5", "before-after/pale-driveway-coat-after-4x5", [1200, 800], 1200, 1500, paleBeforeAlt, paleAfterAlt)}
+<article class="work-card work-card--wide"><h3>Epoxy flake garage</h3>${epoxySeq(p)}<p class="caption">One garage: the bare slab, the base coat, then the finished flake floor.</p></article>
+${workSingle("Retaining wall mid-clean", "Halfway along a block retaining wall. Grey on the left, the block's own colour on the right.", p, "photos/pressure-what-comes-off-wall-mid-clean-3x2", "3x2", [1600, 1200, 800], 1600, 1067, wallMidAlt, false)}
+${workSingle("Driveway mid-clean", "Mid-clean on an exposed aggregate driveway. The dark stripes are the fresh passes, still wet.", p, "photos/home-clean-pass-driveway-4x5", "4x5", [1600, 1200, 800], 1600, 2000, homeDriveAlt, false)}
+<article class="work-card"><h3>Covered patio finishes</h3><div class="ba-pair">${workFrame(p, "photos/our-work/covered-speckled-patio-3x2", "Finished", "3x2", [1200, 800], 1200, 800, coveredPatioAlt, false)}${workFrame(p, "photos/sealing-charcoal-herringbone-patio-4x5", "Finished", "4x5", [640], 640, 800, charcoalPatioAlt, false, "frame--contained")}</div><p class="caption">A covered patio with a speckled grey floor, and a charcoal herringbone-pattern patio under a covered area.</p></article>
+${workSingle("Brick-pattern driveway", "A brick-pattern concrete driveway between two houses, finished.", p, "photos/our-work/brick-paver-driveway-finished-4x5", "4x5", [1600, 1200, 800], 1600, 2000, paverDriveAlt, false)}
+${workSingle("On the job", "A block retaining wall and footpath halfway through a clean, cones out.", p, "photos/our-work/street-wall-and-path-mid-clean-3x2", "3x2", [2000, 1600, 1200, 800], 2000, 1333, progressAlt, false)}
 </div></section>`;
   const main = `
 ${hero({
@@ -336,7 +370,7 @@ ${quoteBlock({ prefix: p, page: "our-work", h2: "Got one like these? Send us a p
     title: "Our Work | Don's Outdoor Cleaning, Central Coast",
     description: "Before and after photos from Don's jobs: driveways, courtyards, walls, a colour sealed driveway and an epoxy flake garage floor. Free quotes.",
     og: "og-our-work-1200x630.jpg",
-    ogAlt: courtyardAfterAlt,
+    ogAlt: ogWorkAlt,
     crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Our work" }]),
     main,
   }));
@@ -352,11 +386,11 @@ ${hero({
   formHtml: form({ prefix: p, page: "home", heading: "Free quote", hero: true }),
 })}
 <figure class="subject">
-  <div class="frame frame--home frame--4x5">${jobPic(p, "nusm-11-home-4x5", [1600, 1200, 800], 1210, 1512, homeDriveAlt, { eager: true, sizes: "(max-width: 860px) 100vw, min(42rem, 92vw)" })}</div>
+  <div class="frame frame--home frame--4x5">${assetPic(p, "photos/home-clean-pass-driveway-4x5", [1600, 1200, 800], 1600, 2000, homeDriveAlt, { eager: true, sizes: "(max-width: 860px) 100vw, min(42rem, 92vw)" })}</div>
   <figcaption class="caption wrap">Don's job, mid-clean. Each dark stripe is a fresh pass on an exposed aggregate driveway.</figcaption>
 </figure>
 <section class="section"><div class="wrap"><h2>What needs doing at your place?</h2>${surfaceIndex(p)}<p class="more-link"><a href="${p}contact/?service=not-sure">Not sure? Send a photo →</a></p></div></section>
-<section class="section section--light"><div class="wrap wall wall--ba"><div><h2>Same place, after one visit.</h2><div class="prose"><p>A sunken courtyard, slab and retaining walls. On the left it's mid-clean and still wet. On the right it's dry and done, and the concrete is back to its own colour.</p><p class="more-link"><a href="${p}our-work/">See more before and afters →</a></p></div></div><div class="ba-pair">${workFrame(p, "nusm-09-courtyard-1x1", "Before", "1x1", [1200, 800], 1200, 1200, courtyardBeforeAlt)}${workFrame(p, "nusm-10-courtyard-1x1", "After", "1x1", [1200, 800], 1200, 1200, courtyardAfterAlt)}</div><p class="caption wrap">Don's job. Before: mid-clean. After: finished.</p></div></section>
+<section class="section section--light"><div class="wrap wall wall--ba"><div><h2>Same place, after one visit.</h2><div class="prose"><p>A sunken courtyard, slab and retaining walls. On the left it's mid-clean and still wet. On the right it's dry and done, and the concrete is back to its own colour.</p><p class="more-link"><a href="${p}our-work/">See more before and afters →</a></p></div></div><div class="ba-pair">${workFrame(p, "before-after/courtyard-slab-before-4x5", "Before", "4x5", [1200, 800], 1200, 1500, courtyardBeforeAlt)}${workFrame(p, "before-after/courtyard-slab-after-4x5", "After", "4x5", [1200, 800], 1200, 1500, courtyardAfterAlt)}</div><p class="caption wrap">Don's job. Before: mid-clean. After: finished.</p></div></section>
 <section class="section"><div class="wrap split split--flip"><div class="prose"><h2>One local business, start to finish</h2><p>Don's Outdoor Cleaning is locally owned and based in Killarney Vale, right in the middle of the Coast. We do the clean and the finish that protects it, so the driveway we pressure clean can be sealed by the same people, with no handing you between trades.</p><p>We move the pot plants, cover what needs covering, and leave your garden the way we found it.</p><p class="signoff">Don</p><p class="more-link"><a href="${p}about/">More about us →</a></p></div><ul class="statements"><li>Locally owned</li><li>Free quotes</li><li>7 days, 7am to 5pm</li><li>Based in Killarney Vale</li><li>$20 million public liability</li><li>Dulux accredited for epoxy flake floors</li></ul></div></section>
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How a job goes", [
@@ -385,7 +419,7 @@ ${quoteBlock({ prefix: p, page: "home", h2: "Let's take a look at the job" })}
     bodyClass: "page-home",
     title: "Pressure Cleaning Central Coast | Don's Outdoor Cleaning",
     description: "Pressure cleaning, house soft washing, mould removal, sealing and epoxy floors from Killarney Vale. Central Coast NSW, 7 days, 7am to 5pm. Free quotes.",
-    ogAlt: homeDriveAlt,
+    ogAlt: ogHomeAlt,
     main,
   }));
 }
@@ -399,7 +433,7 @@ ${hero({
   lead: "We lift tyre marks, black algae and that slippery green film off concrete driveways, paths, pavers and brick.",
   formHtml: form({ prefix: p, page: "pressure-cleaning", heading: "Free quote for your driveway", selected: "driveway", hero: true }),
 })}
-<section class="section"><div class="wrap comes-grid"><div><h2>What comes off</h2><p>Most of what makes a driveway look old is sitting on top of it. This is what a high pressure clean usually shifts.</p><ul class="comes"><li><h3>Tyre marks.</h3><p>The black arcs where cars turn in mostly lift, though old, baked-in marks can leave a shadow.</p></li><li><h3>Black algae.</h3><p>The dark film that goes slippery in the rain lives in the top of the concrete, and a proper clean brings the grey back.</p></li><li><h3>Moss in the joints.</h3><p>The green between pavers and in control joints comes out, and you can see the lines in your paving again.</p></li><li><h3>Dirt and leaf stains.</h3><p>Mud splash, gum leaf tannin and general grime come off, and the surface dries back to its real colour.</p></li></ul><p class="prose" style="margin-top:16px">Oil is the stubborn one. Some stains come right out, some fade a long way, and we'll tell you which yours is before we quote.</p></div><figure class="shot bleed-r"><div class="frame frame--3x2">${jobPic(p, "nusm-12-wall-3x2", [1600, 1200, 800], 1600, 1067, wallMidAlt, { eager: true, sizes: "(max-width: 860px) 100vw, 58vw" })}</div><figcaption class="caption">Don's job, halfway along a block retaining wall. Grey on the left, the block's own colour on the right.</figcaption></figure></div></section>
+<section class="section"><div class="wrap comes-grid"><div><h2>What comes off</h2><p>Most of what makes a driveway look old is sitting on top of it. This is what a high pressure clean usually shifts.</p><ul class="comes"><li><h3>Tyre marks.</h3><p>The black arcs where cars turn in mostly lift, though old, baked-in marks can leave a shadow.</p></li><li><h3>Black algae.</h3><p>The dark film that goes slippery in the rain lives in the top of the concrete, and a proper clean brings the grey back.</p></li><li><h3>Moss in the joints.</h3><p>The green between pavers and in control joints comes out, and you can see the lines in your paving again.</p></li><li><h3>Dirt and leaf stains.</h3><p>Mud splash, gum leaf tannin and general grime come off, and the surface dries back to its real colour.</p></li></ul><p class="prose" style="margin-top:16px">Oil is the stubborn one. Some stains come right out, some fade a long way, and we'll tell you which yours is before we quote.</p></div><figure class="shot bleed-r"><div class="frame frame--3x2">${assetPic(p, "photos/pressure-what-comes-off-wall-mid-clean-3x2", [1600, 1200, 800], 1600, 1067, wallMidAlt, { eager: true, sizes: "(max-width: 860px) 100vw, 58vw" })}</div><figcaption class="caption">Don's job, halfway along a block retaining wall. Grey on the left, the block's own colour on the right.</figcaption></figure></div></section>
 ${sound("Sound like your driveway?", ["Black and slippery after winter", "Tyre marks where the car turns in", "Oil drips under where you park", "Green in the shade by the fence", "Moss and weeds in the joints", "Leaf stain from the tree out front", "Grey and tired, and you're selling soon", "Paths you're nervous walking on in the rain"])}
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How we do it", [
@@ -432,7 +466,7 @@ ${quoteBlock({ prefix: p, page: "pressure-cleaning", h2: "Let's get the black of
     title: "Driveway Pressure Cleaning Central Coast | Don's",
     description: "Driveway and path pressure cleaning on the Central Coast. Tyre marks, black algae and moss off concrete, pavers and brick. Free quotes, 7 days.",
     og: "og-pressure-cleaning-1200x630.jpg",
-    ogAlt: wallMidAlt,
+    ogAlt: ogWallAlt,
     crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "Driveways & paths" }]),
     main,
   }));
@@ -481,8 +515,8 @@ ${quoteBlock({ prefix: p, page: "mould-removal", h2: "Send us a photo of the wal
     bodyClass: "page-mould",
     title: "Exterior Mould Removal Central Coast | Don's",
     description: "Exterior mould removal on the Central Coast. Black and green growth off render, painted brick and eaves, without stripping the paint. Free quotes.",
-    og: "og-mould-removal-1200x630.jpg",
-    ogAlt: "Exterior mould removal on the Central Coast.",
+    og: "og-image-1200x630.jpg",
+    ogAlt: ogHomeAlt,
     crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "Walls & render" }]),
     main,
   }));
@@ -498,7 +532,7 @@ ${hero({
   lead: "We wash the outside walls of your house at low pressure, so the grime, cobwebs and grey film come off and the paint stays on.",
   formHtml: form({ prefix: p, page: "house-soft-wash", heading: "Free quote for your house wash", selected: "soft-wash", hero: true }),
 })}
-<section class="section"><div class="wrap split"><div class="prose"><h2>Soft, not blasted</h2><p>A house isn't a driveway. Paint, render, window seals and flyscreens don't like a high pressure jet, so a soft wash puts the cleaning wash on at low pressure, lets it do the work, then rinses it off gently. The grime comes off and the paint stays on.</p><p>It's for the outside walls of the house: render, brick, painted walls and cladding, the cobwebs under the eaves, and the grey and green film that builds up on the Coast. If one wall is black with mould, we'll treat that patch properly while we're there.</p><p>It is not roof cleaning. We wash the walls, eaves and windows, and we don't do roofs.</p></div><figure class="shot"><div class="frame frame--3x2">${jobPic(p, "nusm-12-wall-3x2", [1600, 1200, 800], 1600, 1067, wallMidAlt, { eager: true, sizes: "(max-width: 860px) 100vw, 46vw" })}</div><figcaption class="caption">Don's job: a block retaining wall halfway through a clean, grey on the left and clean on the right. It's a garden wall, not a house wash, and it shows the difference one clean makes.</figcaption></figure></div></section>
+<section class="section"><div class="wrap split"><div class="prose"><h2>Soft, not blasted</h2><p>A house isn't a driveway. Paint, render, window seals and flyscreens don't like a high pressure jet, so a soft wash puts the cleaning wash on at low pressure, lets it do the work, then rinses it off gently. The grime comes off and the paint stays on.</p><p>It's for the outside walls of the house: render, brick, painted walls and cladding, the cobwebs under the eaves, and the grey and green film that builds up on the Coast. If one wall is black with mould, we'll treat that patch properly while we're there.</p><p>It is not roof cleaning. We wash the walls, eaves and windows, and we don't do roofs.</p></div><figure class="shot"><div class="frame frame--soft-wash">${assetPic(p, "photos/soft-wash-wall-mid-clean-3x2", [1600, 1200, 800], 1600, 1067, wallMidAlt, { eager: true, sizes: "(max-width: 860px) 100vw, 46vw", mobile: { base: "images/photos/soft-wash-wall-mid-clean-mobile-4x5", widths: [1200, 960, 640] } })}</div><figcaption class="caption">Don's job: a block retaining wall halfway through a clean, grey on the left and clean on the right. It's a garden wall, not a house wash, and it shows the difference one clean makes.</figcaption></figure></div></section>
 ${sound("Sound like your house?", ["Grey film over the paint", "Cobwebs and spider marks under the eaves", "Green streaks down the shady side", "Dirt splash along the bottom of the walls", "Salt haze on the side facing the water", "Dusty window frames and flyscreens", "Selling soon, or the house is going on the market", "You'd rather wash it than paint it"])}
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How we do it", [
@@ -531,7 +565,7 @@ ${quoteBlock({ prefix: p, page: "house-soft-wash", h2: "Let's give the house a w
     title: "House Soft Wash Central Coast | Don's Outdoor Cleaning",
     description: "House soft washing on the Central Coast. Low pressure and the right wash for render, brick and cladding, so the grime goes and the paint stays.",
     og: "og-house-soft-wash-1200x630.jpg",
-    ogAlt: wallMidAlt,
+    ogAlt: ogWallAlt,
     crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "House exterior" }]),
     main,
   }));
@@ -539,9 +573,6 @@ ${quoteBlock({ prefix: p, page: "house-soft-wash", h2: "Let's give the house a w
 
 function sealing() {
   const p = "../";
-  const sealBeforeAlt = "A faded salmon-pink stamped concrete driveway with a curved edge, lawn on both sides, a white gate on the left and a garage door behind.";
-  const sealAfterAlt = "The same stamped driveway after a colour seal, now an even, deeper terracotta, curving past the lawn to the garage door.";
-  const patioLifestyleAlt = "A long covered patio with a charcoal herringbone-pattern concrete floor beside a brick house, garden beds and a green bin on the right, and outdoor chairs in the sun beyond.";
   const main = `
 ${hero({
   angle: "-1deg",
@@ -549,9 +580,9 @@ ${hero({
   lead: "We clean your driveway, path or patio properly first, then seal it so stains sit on top instead of soaking in.",
   formHtml: form({ prefix: p, page: "concrete-sealing", heading: "Free quote for your patio", selected: "sealing", hero: true }),
 })}
-<section class="section"><div class="wrap"><div class="ba-pair">${workFrame(p, "gfg-01-seal", "Before", "4x5", [800, 600], 800, 1000, sealBeforeAlt, true)}${workFrame(p, "gfg-02-seal", "After", "4x5", [800, 600], 800, 1000, sealAfterAlt, true)}</div><p class="caption">Don's job: a stamped concrete driveway, faded before, then colour sealed in terracotta.</p></div></section>
+<section class="section"><div class="wrap"><div class="ba-slider-wrap">${baSlider(p, "before-after/stamped-driveway-colour-seal-before-4x5", "before-after/stamped-driveway-colour-seal-after-4x5", [680, 600, 540], 680, 850, sealBeforeAlt, sealAfterAlt, { eager: true })}</div><p class="caption">Don's job: a stamped concrete driveway, faded before, then colour sealed in terracotta.</p></div></section>
 <section class="section section--light"><div class="wrap"><h2>Clear or colour?</h2><p class="prose">Clear if you like the colour, tinted if it's faded. Here's how to pick.</p><div class="two-col"><div><h3>Clear sealer</h3><ul><li>Keeps the colour you've already got</li><li>Brings up the stones in exposed aggregate</li><li>Best when the concrete's in decent nick and just needs protecting</li></ul></div><div><h3>Colour sealer</h3><ul><li>Brings back faded or patchy coloured concrete</li><li>Evens out the look of an old slab</li><li>A tint where the sun has washed the colour out</li></ul></div></div><p class="prose" style="margin-top:22px">Either way, a seal wears with sun and car traffic, so it needs doing again from time to time, depending on the product and how much sun the concrete gets.</p></div></section>
-<figure class="full-bleed"><div class="frame frame--16x9">${jobPic(p, "gfg-04-patio-16x9", [1200, 800], 1200, 675, patioLifestyleAlt, { eager: true })}</div><figcaption class="caption wrap">Don's job: a charcoal herringbone-pattern patio under a covered area, finished.</figcaption></figure>
+<figure class="shot shot--contained"><div class="frame frame--16x9">${assetPic(p, "photos/sealing-charcoal-herringbone-patio-16x9", [640], 640, 360, charcoalPatioAlt)}</div><figcaption class="caption">Don's job: a charcoal herringbone-pattern patio under a covered area, finished.</figcaption></figure>
 ${sound("Sound like your concrete?", ["Colour's faded to a dull grey", "Exposed aggregate has lost its shine", "Patchy where the old sealer's worn off", "Coloured driveway gone pale in the sun", "Stains soak straight in", "Water sits in the surface instead of beading", "You've just had it cleaned and want it to stay that way", "The patio looks tired next to the new outdoor setting"])}
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How we do it", [
@@ -584,7 +615,7 @@ ${quoteBlock({ prefix: p, page: "concrete-sealing", h2: "Let's bring the colour 
     title: "Concrete Sealing Central Coast, Clear & Colour | Don's",
     description: "Clear and colour concrete sealing on the Central Coast. We clean first, then seal driveways, paths and exposed aggregate. Free local quotes.",
     og: "og-concrete-sealing-1200x630.jpg",
-    ogAlt: "A freshly colour-sealed stamped concrete patio.",
+    ogAlt: ogSealAlt,
     crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "Patios & concrete" }]),
     main,
   }));
@@ -606,7 +637,7 @@ ${hero({
 <div class="layer layer--prep"><span>prep</span></div>
 <div class="layer layer--slab"><span>concrete slab</span></div>
 </figure><div><p class="caption">A typical system.</p><p class="vh">Cut-away diagram of a typical epoxy floor, from the concrete slab up through prep, base coat, flake and top coat.</p><p class="prose" style="margin-top:16px">Five layers, from the slab up. The names are a typical system, not a promise of one brand or one look. Don is Dulux accredited for epoxy flake flooring.</p></div></div></section>
-<section class="section section--light section--snug"><div class="wrap"><h2>Prep is the job</h2><div class="epoxy-seq">${workFrame(p, "gfg-05-epoxy", "Before", "3x2", [1600, 1200, 800], 1600, 1067, "A bare concrete garage floor with dark patches and stains, a paint tin in the middle, metal shelves of stored gear on the left and white stairs at the back.", true)}${workFrame(p, "gfg-09-epoxy", "Base coat", "3x2", [1600, 1200, 800], 1600, 1067, "The same garage floor after a smooth grey base coat, with the shelves still along the left wall and the white stairs at the back.", false)}${workFrame(p, "gfg-07-epoxy", "Finished", "3x2", [1200, 800], 1200, 800, "The finished garage floor: grey and white flake epoxy running back to a small set of white steps.", false)}</div><p class="note">wipes clean</p><div class="prose" style="margin-top:20px"><p>Most epoxy floors that fail, fail because of the prep, not the epoxy. Oil in the concrete, old paint and a smooth, sealed surface all stop it gripping. Getting the slab right is most of the work and most of what changes the price, which is why we like to see the floor before we quote.</p><p>Moisture matters too. Concrete that draws damp up from below can push a coating off. We check the slab before we start, and if it's too damp, we'll tell you rather than coat it anyway.</p><p>Then it needs time. Epoxy cures in stages: light foot traffic first, then the car a while later. Plan on having the garage empty for the whole job.</p><p>Don is Dulux accredited for epoxy flake flooring.</p></div></div></section>
+<section class="section section--light section--snug"><div class="wrap"><h2>Prep is the job</h2>${epoxySeq(p, true)}<p class="note">wipes clean</p><div class="prose" style="margin-top:20px"><p>Most epoxy floors that fail, fail because of the prep, not the epoxy. Oil in the concrete, old paint and a smooth, sealed surface all stop it gripping. Getting the slab right is most of the work and most of what changes the price, which is why we like to see the floor before we quote.</p><p>Moisture matters too. Concrete that draws damp up from below can push a coating off. We check the slab before we start, and if it's too damp, we'll tell you rather than coat it anyway.</p><p>Then it needs time. Epoxy cures in stages: light foot traffic first, then the car a while later. Plan on having the garage empty for the whole job.</p><p>Don is Dulux accredited for epoxy flake flooring.</p></div></div></section>
 ${sound("Sound like your garage?", ["Grey dust on everything", "Oil stain under the car", "Hairline cracks across the slab", "Old paint peeling off in patches", "Hard to sweep, never looks clean", "You've turned it into a gym or workshop", "Tyre marks where the car sits", "It's the first thing you see from the street"], false)}
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How we do it", [
@@ -640,7 +671,7 @@ ${quoteBlock({ prefix: p, page: "epoxy-floors", h2: "Let's have a look at the sl
     title: "Epoxy Garage Floors Central Coast | Don's Outdoor Cleaning",
     description: "Dulux accredited epoxy flake garage floors on the Central Coast. Proper slab prep and a floor that wipes clean. Send a photo for a free quote.",
     og: "og-epoxy-floors-1200x630.jpg",
-    ogAlt: "Fresh epoxy flake flooring from a completed job.",
+    ogAlt: ogEpoxyAlt,
     crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "Garage floors" }]),
     main,
   }));
