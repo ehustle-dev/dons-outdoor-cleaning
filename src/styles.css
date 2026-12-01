@@ -2,12 +2,12 @@
 
 :root {
   --deep: #012556;
-  --light: #e3e4e5;
-  --accent: #d3010a;
+  --light: #E3E4E5;
+  --accent: #D3010A;
   --white: #ffffff;
   --muted: #345178;
   --line: #d0d3d8;
-  --grime: #3f3c18;
+  --grime: #3B3529;
   --font: "Recursive", system-ui, sans-serif;
   --fs-h1: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem);
   --fs-h2: clamp(1.875rem, 1.35rem + 2.1vw, 3rem);
@@ -198,17 +198,24 @@ a:hover { text-decoration-thickness: 2px; }
 .btn-call svg { width: 18px; height: 18px; }
 .icon { width: 18px; height: 18px; flex: none; }
 
-/* Clean pass band: solid wash, no speckled textures */
+/* Clean pass: grimy slab texture (#3B3529 from nUSM-06) with a white wash band */
 .pass {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   background-color: var(--light);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' stitchTiles='stitch' baseFrequency='.0125' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .231 0 0 0 0 .208 0 0 0 0 .161 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.30'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' stitchTiles='stitch' baseFrequency='.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .231 0 0 0 0 .208 0 0 0 0 .161 0 0 0 3 -1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='.45'/%3E%3C/svg%3E");
 }
 .pass > :not(.gun) { position: relative; z-index: 1; }
 
 .pass__band {
+  position: relative;
+  z-index: 1;
   background: var(--white);
+  transform: rotate(var(--pass-angle, 0deg));
+  transform-origin: left center;
 }
 
 .js .hero .pass__band { clip-path: inset(0 100% 0 0); }
@@ -628,9 +635,50 @@ textarea { min-height: 110px; resize: vertical; }
 .frame--1x1 { aspect-ratio: 1 / 1; }
 .frame--4x5 { aspect-ratio: 4 / 5; }
 .subject, .shot { position: relative; margin: 0; }
-.subject .frame--home { aspect-ratio: 21 / 9; }
-.subject .frame--home img { object-position: 60% 62%; }
+.subject .frame--home,
+.subject .frame--4x5 {
+  aspect-ratio: 4 / 5;
+  width: min(100%, 42rem);
+  margin-inline: auto;
+}
+.subject .frame--home img { object-position: 50% 55%; }
 .subject .caption, .full-bleed .caption, .areas-photo .caption { padding-top: 10px; }
+
+.ba-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 2vw, 20px);
+  align-items: start;
+}
+.ba-pair .shot,
+.epoxy-seq .shot,
+.work-grid .shot { margin: 0; }
+.ba-pair .tag,
+.epoxy-seq .tag {
+  display: block;
+  margin-top: 8px;
+  font-size: var(--fs-small);
+  color: var(--muted);
+  letter-spacing: 0.005em;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 28px);
+}
+.work-grid .work-card { margin: 0; }
+.work-grid .work-card h3 {
+  margin: 0 0 12px;
+  font-size: var(--fs-h3);
+}
+.work-grid .work-card .caption { margin-top: 10px; color: var(--muted); font-size: var(--fs-small); }
+.work-grid .work-card--wide { grid-column: 1 / -1; }
+.epoxy-seq {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
 
 .wall {
   display: grid;
@@ -640,6 +688,7 @@ textarea { min-height: 110px; resize: vertical; }
 }
 .wall .frame { margin-right: calc(var(--gutter) * -1); }
 .wall .frame--pano img { object-position: 50% 45%; }
+.wall--ba .ba-pair { width: 100%; }
 
 .split {
   display: grid;
@@ -1203,8 +1252,10 @@ details[open] .plus { transform: rotate(45deg); }
   body.nav-open .dock { display: none; }
   body.page-contact,
   body.nav-open { padding-bottom: 16px; }
-  .subject .frame--home { aspect-ratio: 4 / 5; }
-  .subject .frame--home img { object-position: 70% 65%; }
+  .subject .frame--home { aspect-ratio: 4 / 5; width: 100%; }
+  .subject .frame--home img { object-position: 50% 55%; }
+  .ba-pair, .work-grid, .epoxy-seq { grid-template-columns: 1fr; }
+  .work-grid .work-card--wide { grid-column: auto; }
   .wall .frame--pano { aspect-ratio: 1 / 1; }
   .wall .frame--pano img { object-position: 50% 50%; }
   .quote-head { align-items: flex-start; gap: 16px; }

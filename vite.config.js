@@ -12,6 +12,7 @@ export default defineConfig({
         softwash: resolve(__dirname, "house-soft-wash/index.html"),
         sealing: resolve(__dirname, "concrete-sealing/index.html"),
         epoxy: resolve(__dirname, "epoxy-floors/index.html"),
+        ourwork: resolve(__dirname, "our-work/index.html"),
         areas: resolve(__dirname, "service-areas/index.html"),
         about: resolve(__dirname, "about/index.html"),
         contact: resolve(__dirname, "contact/index.html"),

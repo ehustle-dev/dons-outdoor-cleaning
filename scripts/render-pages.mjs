@@ -29,37 +29,38 @@ const ld = JSON.stringify({
     "@type": "OfferCatalog",
     name: "Services",
     itemListElement: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "High pressure cleaning" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Pressure cleaning" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Exterior mould removal" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "House soft washing" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Concrete colour and clear sealing" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Epoxy flake flooring" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Epoxy flooring" } },
     ],
   },
 });
 
 const SURFACES = [
-  { key: "pressure", name: "High pressure cleaning", svc: "Driveways, paths and pavers", line: "Black, slippery or marked with tyres and oil.", href: "pressure-cleaning/", aria: "Driveways & paths: pressure cleaning" },
-  { key: "mould", name: "Exterior mould removal", svc: "Walls, render and eaves", line: "Green on the shady side, black under the eaves.", href: "mould-removal/", aria: "Walls & render: mould removal" },
-  { key: "soft-wash", name: "House soft wash", svc: "House exterior", line: "Grey film, cobwebs and grime from the gutters down.", href: "house-soft-wash/", aria: "House exterior: house soft wash" },
-  { key: "sealing", name: "Concrete colour and clear sealing", svc: "Patios, paths and driveways", line: "Faded, dull, the stones gone grey.", href: "concrete-sealing/", aria: "Patios & concrete: colour and clear sealing" },
-  { key: "epoxy", name: "Epoxy flake flooring", svc: "Garage floors", line: "Dusty, cracked or soaking up every drip.", href: "epoxy-floors/", aria: "Garage floors: epoxy flooring" },
+  { key: "driveway", name: "Driveways & paths", svc: "Pressure cleaning", line: "Black, slippery or marked with tyres and oil.", href: "pressure-cleaning/", aria: "Driveways & paths: pressure cleaning" },
+  { key: "mould", name: "Walls & render", svc: "Mould removal", line: "Green on the shady side, black under the eaves.", href: "mould-removal/", aria: "Walls & render: mould removal" },
+  { key: "soft-wash", name: "House exterior", svc: "House soft wash", line: "Grey film, cobwebs and grime from the gutters down.", href: "house-soft-wash/", aria: "House exterior: house soft wash" },
+  { key: "sealing", name: "Patios & concrete", svc: "Colour and clear sealing", line: "Faded, dull, the stones gone grey.", href: "concrete-sealing/", aria: "Patios & concrete: colour and clear sealing" },
+  { key: "epoxy", name: "Garage floors", svc: "Epoxy flooring", line: "Dusty, cracked or soaking up every drip.", href: "epoxy-floors/", aria: "Garage floors: epoxy flooring" },
 ];
 
 const NAV_SURFACES = [
-  { name: "Driveways & paths", svc: "High pressure cleaning", href: "pressure-cleaning/" },
+  { name: "Driveways & paths", svc: "Pressure cleaning", href: "pressure-cleaning/" },
   { name: "Walls & render", svc: "Mould removal", href: "mould-removal/" },
   { name: "House exterior", svc: "House soft wash", href: "house-soft-wash/" },
   { name: "Patios & concrete", svc: "Colour and clear sealing", href: "concrete-sealing/" },
-  { name: "Garage floors", svc: "Epoxy flake flooring", href: "epoxy-floors/" },
+  { name: "Garage floors", svc: "Epoxy flooring", href: "epoxy-floors/" },
 ];
 
 const CHIPS = [
-  ["High pressure", "pressure"],
-  ["Mould removal", "mould"],
+  ["Driveway/paths", "driveway"],
+  ["Walls/mould", "mould"],
   ["House wash", "soft-wash"],
   ["Sealing", "sealing"],
-  ["Epoxy flake", "epoxy"],
+  ["Epoxy floor", "epoxy"],
+  ["Maintenance", "maintenance"],
   ["Not sure", "not-sure"],
 ];
 
@@ -145,7 +146,7 @@ function faq(h2, items) {
 }
 
 function maintain(line, prefix) {
-  return `<aside class="maintain"><div class="wrap"><p>${line}</p><a href="${prefix}contact/?service=soft-wash">Ask about a return clean →</a></div></aside>`;
+  return `<aside class="maintain"><div class="wrap"><p>${line}</p><a href="${prefix}contact/?service=maintenance">Ask about maintenance →</a></div></aside>`;
 }
 
 function sound(h2, items, light = true) {
@@ -165,18 +166,13 @@ function others(prefix, omit) {
 
 function quoteBlock(opts) {
   const note = opts.note === false ? "" : `<p class="note note--on-navy">send a photo, it helps heaps</p>`;
-  return `<section class="quote-block quote-navy" id="quote"><div class="wrap"><div class="quote-head"><h2>${opts.h2}</h2><div class="gun-plate"><div class="gun">${gun}</div></div></div><div class="quote-grid"><div class="quote-contact"><a class="big-phone big-phone--on-dark" href="tel:0428652356">0428 652 356</a><p>Call or text, 7 days, 7am to 5pm.</p><a class="mail" href="mailto:donsoutdoorcleaning2017@gmail.com">donsoutdoorcleaning2017@gmail.com</a><p>Central Coast NSW · Newcastle · Northern Sydney</p><p>If we're halfway down a driveway we mightn't pick up. Leave your name and suburb and we'll ring you back.</p>${note}</div>${form({ prefix: opts.prefix, page: opts.page, heading: "Send the job through", intro: "Fill in what you can. A photo saves us both a lot of back and forth.", selected: opts.selected, submit: "Send for a free quote", full: true, id: "quote-form", note: "Free quote, no pressure. Well, only the good kind. We'll get back to you." })}</div></div></section>`;
+  return `<section class="quote-block quote-navy" id="quote"><div class="wrap"><div class="quote-head"><h2>${opts.h2}</h2><div class="gun-plate"><div class="gun">${gun}</div></div></div><div class="quote-grid"><div class="quote-contact"><a class="big-phone big-phone--on-dark" href="tel:0428652356">0428 652 356</a><p>Call or text, 7 days, 7am to 5pm.</p><a class="mail" href="mailto:donsoutdoorcleaning2017@gmail.com">donsoutdoorcleaning2017@gmail.com</a><p>Based in Killarney Vale. Central Coast first, and up to 100 km away.</p><p>If we're halfway down a driveway we mightn't pick up. Leave your name and suburb and we'll ring you back.</p>${note}</div>${form({ prefix: opts.prefix, page: opts.page, heading: "Send the job through", intro: "Fill in what you can. A photo saves us both a lot of back and forth.", selected: opts.selected, submit: "Send for a free quote", full: true, id: "quote-form", note: "Free quote, no pressure. Well, only the good kind. We'll get back to you." })}</div></div></section>`;
 }
 
 function hero(opts) {
   const classes = ["hero", "pass", opts.fade ? "hero--fade" : "", opts.centre ? "hero--centre" : ""].filter(Boolean).join(" ");
   const call = opts.call === false ? "" : `<a class="btn-call" href="tel:0428652356">${phoneIcon}<span>Call 0428 652 356</span></a>`;
   return `<section class="${classes}" style="--pass-angle:${opts.angle}"><div class="hero__grid wrap"><div class="hero__copy"><div class="pass__band" aria-hidden="true"></div><div class="hero__text"><h1>${opts.h1}</h1><p class="lead">${opts.lead}</p>${opts.extra || ""}${call}</div></div>${opts.formHtml || ""}</div></section>`;
-}
-
-function photoHero(opts) {
-  const media = `<div class="hero__media" aria-hidden="true"><picture><source media="(max-width: 860px)" type="image/webp" srcset="${opts.prefix}images/photos/jobs/hero-home-mobile-960w.webp 960w, ${opts.prefix}images/photos/jobs/hero-home-mobile-720w.webp 720w, ${opts.prefix}images/photos/jobs/hero-home-mobile-480w.webp 480w" sizes="100vw"><source media="(max-width: 860px)" srcset="${opts.prefix}images/photos/jobs/hero-home-mobile.jpg"><source type="image/webp" srcset="${opts.prefix}images/photos/jobs/hero-home-1920w.webp 1920w, ${opts.prefix}images/photos/jobs/hero-home-1440w.webp 1440w, ${opts.prefix}images/photos/jobs/hero-home-960w.webp 960w" sizes="100vw"><img src="${opts.prefix}images/photos/jobs/hero-home.jpg" alt="" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async"></picture></div><div class="hero__scrim" aria-hidden="true"></div>`;
-  return `<section class="hero hero--photo" id="top">${media}<div class="hero__grid wrap"><div class="hero__copy"><div class="hero__text"><h1>${opts.h1}</h1><p class="lead">${opts.lead}</p><a class="btn-call btn-call--on-dark" href="tel:0428652356">${phoneIcon}<span>Call 0428 652 356</span></a></div></div>${opts.formHtml || ""}</div></section>`;
 }
 
 function crumb(prefix, parts) {
@@ -198,6 +194,7 @@ function header(prefix, current, quoteHref) {
 <nav class="desk-nav" aria-label="Primary">
 <a class="nav-link" href="${prefix}"${cur("home")}>Home</a>
 <div class="nav-drop${current === "services" ? " is-current" : ""}"><button class="nav-link" type="button" aria-expanded="false" aria-controls="surfaces-menu"${current === "services" ? ' aria-current="page"' : ""}>Services</button><div class="nav-panel" id="surfaces-menu">${rows}</div></div>
+<a class="nav-link" href="${prefix}our-work/"${cur("work")}>Our work</a>
 <a class="nav-link" href="${prefix}service-areas/"${cur("areas")}>Service areas</a>
 <a class="nav-link" href="${prefix}about/"${cur("about")}>About</a>
 <a class="nav-link" href="${prefix}contact/"${cur("contact")}>Contact Us</a>
@@ -207,7 +204,7 @@ function header(prefix, current, quoteHref) {
 <div class="header-tools"><a class="call-sq" href="tel:0428652356" aria-label="Call 0428 652 356">${phoneIcon}</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button></div>
 </div>
 </header>
-<nav class="mob-nav" id="site-nav" aria-label="Mobile">${mob}<a class="mob-plain" href="${prefix}">Home</a><a class="mob-plain" href="${prefix}service-areas/">Service areas</a><a class="mob-plain" href="${prefix}about/">About</a><a class="mob-plain" href="${prefix}contact/">Contact Us</a><a class="mob-phone" href="tel:0428652356">${phoneIcon}<span>Call 0428 652 356</span></a></nav>`;
+<nav class="mob-nav" id="site-nav" aria-label="Mobile">${mob}<a class="mob-plain" href="${prefix}our-work/">Our work</a><a class="mob-plain" href="${prefix}">Home</a><a class="mob-plain" href="${prefix}service-areas/">Service areas</a><a class="mob-plain" href="${prefix}about/">About</a><a class="mob-plain" href="${prefix}contact/">Contact Us</a><a class="mob-phone" href="tel:0428652356">${phoneIcon}<span>Call 0428 652 356</span></a></nav>`;
 }
 
 function footer(prefix) {
@@ -215,9 +212,9 @@ function footer(prefix) {
 <img class="footer-logo" src="${prefix}images/logo/dons-outdoor-cleaning-logo-white-plate-h128.png" srcset="${prefix}images/logo/dons-outdoor-cleaning-logo-white-plate-h128.webp" alt="Don's Outdoor Cleaning" width="148" height="128">
 <div class="footer-cols">
 <div><p class="col-title">Services</p><ul><li><a href="${prefix}pressure-cleaning/">Driveways & paths</a></li><li><a href="${prefix}mould-removal/">Walls & render</a></li><li><a href="${prefix}house-soft-wash/">House exterior</a></li><li><a href="${prefix}concrete-sealing/">Patios & concrete</a></li><li><a href="${prefix}epoxy-floors/">Garage floors</a></li></ul></div>
-<div><p class="col-title">Company</p><ul><li><a href="${prefix}">Home</a></li><li><a href="${prefix}service-areas/">Service areas</a></li><li><a href="${prefix}about/">About</a></li><li><a href="${prefix}contact/">Contact Us</a></li><li><a href="${prefix}privacy/">Privacy</a></li></ul></div>
-<div><p class="col-title">Contact</p><ul><li><a href="tel:0428652356">0428 652 356</a></li><li><a href="mailto:donsoutdoorcleaning2017@gmail.com">donsoutdoorcleaning2017@gmail.com</a></li><li>Call or text, 7 days, 7am to 5pm</li></ul></div>
-<div><p class="col-title">Business</p><ul><li>DLSL Pty Ltd trading as Don's Outdoor Cleaning</li><li>ABN 56 627 128 385</li><li>Killarney Vale, Central Coast NSW</li><li>$20 million public liability</li><li>Dulux accredited for epoxy flake flooring</li><li>7 days, 7am to 5pm</li></ul></div>
+<div><p class="col-title">Company</p><ul><li><a href="${prefix}">Home</a></li><li><a href="${prefix}our-work/">Our work</a></li><li><a href="${prefix}service-areas/">Service areas</a></li><li><a href="${prefix}about/">About</a></li><li><a href="${prefix}contact/">Contact Us</a></li><li><a href="${prefix}privacy/">Privacy</a></li></ul></div>
+<div><p class="col-title">Contact</p><ul><li><a href="tel:0428652356">0428 652 356</a></li><li><a href="mailto:donsoutdoorcleaning2017@gmail.com">donsoutdoorcleaning2017@gmail.com</a></li><li>Call or text, 7 days, 7am to 5pm</li><li>Killarney Vale, Central Coast NSW</li></ul></div>
+<div><p class="col-title">Business</p><ul><li>DLSL Pty Ltd trading as Don's Outdoor Cleaning</li><li>ABN 56 627 128 385</li><li>Public liability insured to $20 million</li><li>Dulux accredited for epoxy flake flooring</li></ul></div>
 </div>
 <p class="footer-bottom">© 2026 Don's Outdoor Cleaning · Website by FreeWeb</p>
 </div></footer>`;
@@ -277,30 +274,90 @@ function write(rel, html) {
   writeFileSync(file, html);
 }
 
-const homeAlt = "Stamped concrete driveway at a Central Coast home with Don's ute parked at the end, ready for a clean.";
-const wallAlt = "Retaining wall mid-clean: black mould on the left, freshly cleaned blocks on the right.";
-const closeAlt = "Aggregate driveway mid high-pressure clean, with clean stripes cut through the dirty surface.";
-const mouldAlt = "Before and after mould removal on a retaining wall: black grime on the left, clean blocks on the right.";
-const sealAlt = "Freshly sealed stamped concrete patio beside a brick house.";
-const epoxyAlt = "Fresh epoxy flake flooring in a garage or utility room.";
-const areasAlt = "Freshly colour-sealed concrete driveway at a Central Coast property.";
+const homeDriveAlt = "A sloping exposed aggregate driveway mid-clean, with two dark wet stripes running up to a brick house with two garage doors, a metal handrail on the left and a hose across the lawn.";
+const courtyardBeforeAlt = "A sunken concrete courtyard mid-clean: the slab is wet and dark with grime, the block retaining walls are stained dark along the top, and a hose lies across the slab. Agaves and palms grow above the walls.";
+const courtyardAfterAlt = "The same courtyard after cleaning: a pale, even concrete slab, clean block retaining walls, palms and agaves above, and a brick house with a timber deck behind.";
+const wallMidAlt = "A retaining wall of sandstone-coloured blocks below a hedge: the left half is dark grey with grime, the right half is clean and golden, and a pressure cleaner wand and hose lie on the lawn in front.";
+
+function jobPic(prefix, slug, widths, w, h, alt, opts = {}) {
+  return picture({ prefix, base: `images/photos/jobs/${slug}`, widths, width: w, height: h, alt, ...opts });
+}
+
+function workFrame(prefix, slug, tag, ratio, widths, w, h, alt, eager) {
+  return `<figure class="shot"><div class="frame frame--${ratio}">${jobPic(prefix, slug, widths, w, h, alt, { eager })}</div>${tag ? `<span class="tag">${tag}</span>` : ""}</figure>`;
+}
+
+function workPairCard(h3, caption, prefix, before, after, ratio, widths, w, h) {
+  return `<article class="work-card"><h3>${h3}</h3><div class="ba-pair">${workFrame(prefix, before.slug, before.tag, ratio, widths, w, h, before.alt)}${workFrame(prefix, after.slug, after.tag, ratio, widths, w, h, after.alt)}</div><p class="caption">${caption}</p></article>`;
+}
+
+function workSingle(h3, caption, prefix, slug, ratio, widths, w, h, alt, wide) {
+  const cls = wide ? "work-card work-card--wide" : "work-card";
+  return `<article class="${cls}"><h3>${h3}</h3><figure class="shot"><div class="frame frame--${ratio}">${jobPic(prefix, slug, widths, w, h, alt)}</div></figure><p class="caption">${caption}</p></article>`;
+}
+
+function ourWork() {
+  const p = "../";
+  const patioBeforeAlt = "Grimy grey-brown square tiles covered in fallen leaves, with pale tactile strips, a drain grate, concrete steps with metal handrails, and a hose and surface cleaner sitting on the tiles.";
+  const patioAfterAlt = "The same tiled area clean and dry in warm sand tones, with white tactile strips, metal handrails beside grey steps, and garden beds behind.";
+  const paleBeforeAlt = "A long concrete driveway with blotchy pink patches, white pebbles along a cream fence on the left, a green wheelie bin, and two-storey units on the right.";
+  const paleAfterAlt = "The same driveway finished in an even pale grey coat, with the pebbles, the green bin and the units still in place.";
+  const coveredPatioAlt = "A covered patio with an even speckled grey floor in dappled afternoon light, beside red brick walls, a security screen door and a stone step.";
+  const charcoalPatioAlt = "A long covered patio with a charcoal herringbone-pattern concrete floor beside a brick house, garden beds and a green bin on the right, and outdoor chairs in the sun beyond.";
+  const paverDriveAlt = "A wide brick-pattern concrete driveway in orange and red tones, running between a two-storey brick house and a neighbour's timber fence, under a cloudy sky.";
+  const progressAlt = "A low block retaining wall beside a footpath mid-clean, the far end already brighter, a hose running along the wall, traffic cones on the wet path and a grey building behind.";
+  const gallery = `<section class="section"><div class="wrap work-grid">
+${workPairCard("Courtyard slab", "Same place, after one visit. A sunken courtyard, slab and block walls, mid-clean and then finished.", p, { slug: "nusm-09-courtyard-1x1", tag: "Before", alt: courtyardBeforeAlt }, { slug: "nusm-10-courtyard-1x1", tag: "After", alt: courtyardAfterAlt }, "1x1", [1200, 800], 1200, 1200)}
+${workPairCard("Tiled entry", "A tiled entry with steps and handrails. Leaves and grime before, clean and dry after.", p, { slug: "nusm-06-patio", tag: "Before", alt: patioBeforeAlt }, { slug: "nusm-07-patio", tag: "After", alt: patioAfterAlt }, "4x5", [1200, 800], 1200, 1500)}
+${workPairCard("Stamped colour seal", "A faded stamped concrete driveway, then the same driveway colour sealed in terracotta.", p, { slug: "gfg-01-seal", tag: "Before", alt: "A faded salmon-pink stamped concrete driveway with a curved edge, lawn on both sides, a white gate on the left and a garage door behind." }, { slug: "gfg-02-seal", tag: "After", alt: "The same stamped driveway after a colour seal, now an even, deeper terracotta, curving past the lawn to the garage door." }, "4x5", [800, 600], 800, 1000)}
+${workPairCard("Pale grey driveway coat", "A long concrete driveway with blotchy pink patches, then an even pale grey coat.", p, { slug: "nusm-13-pale", tag: "Before", alt: paleBeforeAlt }, { slug: "nusm-14-pale", tag: "After", alt: paleAfterAlt }, "4x5", [1200, 800], 1200, 1500)}
+<article class="work-card work-card--wide"><h3>Epoxy flake garage</h3><div class="epoxy-seq">${workFrame(p, "gfg-05-epoxy", "Before", "3x2", [1600, 1200, 800], 1600, 1067, "A bare concrete garage floor with dark patches and stains, a paint tin in the middle, metal shelves of stored gear on the left and white stairs at the back.", false)}${workFrame(p, "gfg-09-epoxy", "Base coat", "3x2", [1600, 1200, 800], 1600, 1067, "The same garage floor after a smooth grey base coat, with the shelves still along the left wall and the white stairs at the back.", false)}${workFrame(p, "gfg-07-epoxy", "Finished", "3x2", [1200, 800], 1200, 800, "The finished garage floor: grey and white flake epoxy running back to a small set of white steps.", false)}</div><p class="caption">One garage: the bare slab, the base coat, then the finished flake floor.</p></article>
+${workSingle("Retaining wall mid-clean", "Halfway along a block retaining wall. Grey on the left, the block's own colour on the right.", p, "nusm-12-work", "3x2", [1200, 800], 1200, 800, wallMidAlt, false)}
+${workSingle("Driveway mid-clean", "Mid-clean on an exposed aggregate driveway. The dark stripes are the fresh passes, still wet.", p, "nusm-11-work", "4x5", [1200, 800], 1200, 1500, homeDriveAlt, false)}
+<article class="work-card"><h3>Covered patio finishes</h3><div class="ba-pair">${workFrame(p, "nusm-03-covered", "Finished", "3x2", [1200, 800], 1200, 800, coveredPatioAlt, false)}${workFrame(p, "gfg-04-patio-16x9", "Finished", "16x9", [1200, 800], 1200, 675, charcoalPatioAlt, false)}</div><p class="caption">A covered patio with a speckled grey floor, and a charcoal herringbone-pattern patio under a covered area.</p></article>
+${workSingle("Brick-pattern driveway", "A brick-pattern concrete driveway between two houses, finished.", p, "nusm-02-pavers", "4x5", [1200, 800], 1200, 1500, paverDriveAlt, false)}
+${workSingle("On the job", "A block retaining wall and footpath halfway through a clean, cones out.", p, "gfg-08-progress", "3x2", [1600, 1200, 800], 1600, 1067, progressAlt, false)}
+</div></section>`;
+  const main = `
+${hero({
+  angle: "0deg",
+  h1: "Jobs on the Central Coast.",
+  lead: "Before and after shots from Don's recent work, and a few finishes once they have dried.",
+  formHtml: form({ prefix: p, page: "our-work", heading: "Free quote", hero: true }),
+})}
+${gallery}
+${quoteBlock({ prefix: p, page: "our-work", h2: "Got one like these? Send us a photo" })}`;
+  write("our-work/index.html", doc({
+    prefix: p,
+    path: "/our-work/",
+    page: "our-work",
+    nav: "work",
+    bodyClass: "page-our-work",
+    title: "Our Work | Don's Outdoor Cleaning, Central Coast",
+    description: "Before and after photos from Don's jobs: driveways, courtyards, walls, a colour sealed driveway and an epoxy flake garage floor. Free quotes.",
+    og: "og-our-work-1200x630.jpg",
+    ogAlt: courtyardAfterAlt,
+    crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Our work" }]),
+    main,
+  }));
+}
 
 function home() {
   const p = "./";
   const main = `
-${photoHero({
-  prefix: p,
-  h1: "High pressure cleaning, soft washing and epoxy floors on the Central Coast.",
-  lead: "Don looks after driveways, walls, patios and garage floors within about 100 km of Killarney Vale, plus Newcastle and Northern Sydney.",
+${hero({
+  angle: "-2deg",
+  h1: "Outdoor cleaning, sealing and epoxy floors on the Central Coast.",
+  lead: "Driveways, houses, patios and garage floors, from one local Killarney Vale business that does the lot.",
   formHtml: form({ prefix: p, page: "home", heading: "Free quote", hero: true }),
 })}
 <figure class="subject">
-  <div class="frame frame--home">${picture({ prefix: p, base: "images/photos/jobs/home-subject", widths: [1600, 1200, 800], width: 1600, height: 900, alt: homeAlt, eager: false, mobile: { base: "images/photos/jobs/home-subject-mobile", widths: [960, 720, 480] } })}</div>
-  <figcaption class="caption wrap">A real driveway job on the Coast, ute and gear ready to start.</figcaption>
+  <div class="frame frame--home frame--4x5">${jobPic(p, "nusm-11-home-4x5", [1600, 1200, 800], 1210, 1512, homeDriveAlt, { eager: true, sizes: "(max-width: 860px) 100vw, min(42rem, 92vw)" })}</div>
+  <figcaption class="caption wrap">Don's job, mid-clean. Each dark stripe is a fresh pass on an exposed aggregate driveway.</figcaption>
 </figure>
 <section class="section"><div class="wrap"><h2>What needs doing at your place?</h2>${surfaceIndex(p)}<p class="more-link"><a href="${p}contact/?service=not-sure">Not sure? Send a photo →</a></p></div></section>
-<section class="section section--light"><div class="wrap wall"><div><h2>Same wall, same visit.</h2><div class="prose"><p>Left is what shade and a wet Coast winter do to outdoor walls. Right is the same wall once the mould comes off. Salt air and humidity grow it fast round here.</p><p class="more-link"><a href="${p}mould-removal/">More on mould removal →</a></p></div></div><figure class="shot"><div class="frame frame--21x9 frame--pano">${picture({ prefix: p, base: "images/photos/jobs/mould-split", widths: [1600, 1200, 800], width: 1600, height: 900, alt: wallAlt, mobile: { base: "images/photos/jobs/mould-split-mobile", widths: [1200, 900, 600] } })}</div><figcaption class="caption">Same wall, same visit: mould on the left, clean blocks on the right.</figcaption></figure></div></section>
-<section class="section"><div class="wrap split split--flip"><div class="prose"><h2>One local business, start to finish</h2><p>Don's Outdoor Cleaning is locally owned and based in Killarney Vale on the Central Coast. Don does the clean and the finish that protects it, so the driveway we pressure clean can be sealed by the same people, with no handing you between trades.</p><p>We move the pot plants, cover what needs covering, and leave your garden the way we found it.</p><p class="signoff">Don's Outdoor Cleaning</p><p class="more-link"><a href="${p}about/">More about us →</a></p></div><ul class="statements"><li>Locally owned</li><li>Free quotes</li><li>7 days, 7am to 5pm</li><li>Killarney Vale local</li><li>$20 million public liability</li><li>Dulux accredited for epoxy flake floors</li></ul></div></section>
+<section class="section section--light"><div class="wrap wall wall--ba"><div><h2>Same place, after one visit.</h2><div class="prose"><p>A sunken courtyard, slab and retaining walls. On the left it's mid-clean and still wet. On the right it's dry and done, and the concrete is back to its own colour.</p><p class="more-link"><a href="${p}our-work/">See more before and afters →</a></p></div></div><div class="ba-pair">${workFrame(p, "nusm-09-courtyard-1x1", "Before", "1x1", [1200, 800], 1200, 1200, courtyardBeforeAlt)}${workFrame(p, "nusm-10-courtyard-1x1", "After", "1x1", [1200, 800], 1200, 1200, courtyardAfterAlt)}</div><p class="caption wrap">Don's job. Before: mid-clean. After: finished.</p></div></section>
+<section class="section"><div class="wrap split split--flip"><div class="prose"><h2>One local business, start to finish</h2><p>Don's Outdoor Cleaning is locally owned and based in Killarney Vale, right in the middle of the Coast. We do the clean and the finish that protects it, so the driveway we pressure clean can be sealed by the same people, with no handing you between trades.</p><p>We move the pot plants, cover what needs covering, and leave your garden the way we found it.</p><p class="signoff">Don</p><p class="more-link"><a href="${p}about/">More about us →</a></p></div><ul class="statements"><li>Locally owned</li><li>Free quotes</li><li>7 days, 7am to 5pm</li><li>Based in Killarney Vale</li><li>$20 million public liability</li><li>Dulux accredited for epoxy flake floors</li></ul></div></section>
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How a job goes", [
   ["Send a photo or call.", "Ring, text or use the form. A couple of photos and your suburb is usually enough to start."],
@@ -310,12 +367,12 @@ ${steps("How a job goes", [
   ["Walk-through.", "We look at it together and tell you how long to keep off it and how to keep it looking good."],
 ])}
 ${maintain("The Coast grows mould and black film back, and a regular clean keeps it in check.", p)}
-<section class="section"><div class="wrap"><h2>Where the jobs are</h2><div class="area-grid"><a href="${p}service-areas/#central-coast"><strong>Central Coast NSW</strong><span>Home base in Killarney Vale. Most jobs sit within about 100 km.</span></a><a href="${p}service-areas/#newcastle"><strong>Newcastle</strong><span>Up the M1. Ring first and we'll say if we can get there.</span></a><a href="${p}service-areas/#northern-sydney"><strong>Northern Sydney</strong><span>Down the freeway for the same set of jobs.</span></a></div><p class="more-link"><a href="${p}service-areas/">See the service areas →</a></p></div></section>
+<section class="section"><div class="wrap areas-line"><h2>Where the jobs are</h2><div class="area-grid"><a href="${p}service-areas/#central-coast"><strong>Central Coast</strong></a><a href="${p}service-areas/#newcastle"><strong>Newcastle</strong></a><a href="${p}service-areas/#northern-sydney"><strong>Northern Sydney</strong></a></div><p class="prose">Based in Killarney Vale, travelling up to 100 km. <a href="${p}service-areas/">See every suburb →</a></p></div></section>
 ${faq("Good questions", [
   ["Do you give free quotes?", "<p>Yes. Send us a few photos and your suburb, or give us a ring, and we'll give you a free quote. No obligation.</p>"],
-  ["What areas do you cover?", `<p>Central Coast NSW first, within about 100 km of Killarney Vale, plus Newcastle and Northern Sydney. If you're not sure, call and ask. There's more on the <a href="${p}service-areas/">service areas page</a>.</p>`],
+  ["What areas do you cover?", `<p>The Central Coast first. We're based in Killarney Vale and travel up to 100 km, which takes in Newcastle and Northern Sydney. The full list is on the <a href="${p}service-areas/">service areas page</a>.</p>`],
   ["Will it damage my property?", "<p>Not if the pressure suits the surface. Concrete and brick can take a lot more than render, paint or soft pavers, and we set up for what's there. Plants and furniture get moved or covered first.</p>"],
-  ["How do I book?", '<p>Call or text <a href="tel:0428652356">0428 652 356</a>, 7 days from 7am to 5pm, or send the form below with a photo of the job.</p>'],
+  ["How do I book?", '<p>Call or text <a href="tel:0428652356">0428 652 356</a>, 7 days, 7am to 5pm, or send the form below with a photo of the job.</p>'],
 ])}
 </div>
 ${quoteBlock({ prefix: p, page: "home", h2: "Let's take a look at the job" })}
@@ -326,9 +383,9 @@ ${quoteBlock({ prefix: p, page: "home", h2: "Let's take a look at the job" })}
     page: "home",
     nav: "home",
     bodyClass: "page-home",
-    title: "High Pressure Cleaning Central Coast | Don's Outdoor Cleaning",
-    description: "High pressure cleaning, exterior mould removal, house soft washing, concrete sealing and epoxy flake floors. Free quotes on the Central Coast NSW, Newcastle and Northern Sydney.",
-    ogAlt: "Before and after pressure cleaning on a retaining wall at a Central Coast home.",
+    title: "Pressure Cleaning Central Coast | Don's Outdoor Cleaning",
+    description: "Pressure cleaning, house soft washing, mould removal, sealing and epoxy floors from Killarney Vale. Central Coast NSW, 7 days, 7am to 5pm. Free quotes.",
+    ogAlt: homeDriveAlt,
     main,
   }));
 }
@@ -338,11 +395,11 @@ function pressure() {
   const main = `
 ${hero({
   angle: "0deg",
-  h1: "High pressure cleaning on the Central Coast.",
+  h1: "Driveway and pressure cleaning on the Central Coast.",
   lead: "We lift tyre marks, black algae and that slippery green film off concrete driveways, paths, pavers and brick.",
-  formHtml: form({ prefix: p, page: "pressure-cleaning", heading: "Free quote for your driveway", selected: "pressure", hero: true }),
+  formHtml: form({ prefix: p, page: "pressure-cleaning", heading: "Free quote for your driveway", selected: "driveway", hero: true }),
 })}
-<section class="section"><div class="wrap comes-grid"><div><h2>What comes off</h2><p>Most of what makes a driveway look old is sitting on top of it. This is what a high pressure clean usually shifts.</p><ul class="comes"><li><h3>Tyre marks.</h3><p>The black arcs where cars turn in mostly lift, though old, baked-in marks can leave a shadow.</p></li><li><h3>Black algae.</h3><p>The dark film that goes slippery in the rain lives in the top of the concrete, and a proper clean brings the grey back.</p></li><li><h3>Moss in the joints.</h3><p>The green between pavers and in control joints comes out, and you can see the lines in your paving again.</p></li><li><h3>Dirt and leaf stains.</h3><p>Mud splash, gum leaf tannin and general grime come off, and the surface dries back to its real colour.</p></li></ul><p class="prose" style="margin-top:16px">Oil is the stubborn one. Some stains come right out, some fade a long way, and we'll tell you which yours is before we quote.</p></div><figure class="shot bleed-r"><div class="frame frame--3x2">${picture({ prefix: p, base: "images/photos/jobs/pressure-close", widths: [1600, 1200, 800], width: 1600, height: 1067, alt: closeAlt, eager: true, sizes: "(max-width: 860px) 100vw, 58vw" })}</div><figcaption class="caption">Clean stripes cutting through a dirty aggregate driveway.</figcaption></figure></div></section>
+<section class="section"><div class="wrap comes-grid"><div><h2>What comes off</h2><p>Most of what makes a driveway look old is sitting on top of it. This is what a high pressure clean usually shifts.</p><ul class="comes"><li><h3>Tyre marks.</h3><p>The black arcs where cars turn in mostly lift, though old, baked-in marks can leave a shadow.</p></li><li><h3>Black algae.</h3><p>The dark film that goes slippery in the rain lives in the top of the concrete, and a proper clean brings the grey back.</p></li><li><h3>Moss in the joints.</h3><p>The green between pavers and in control joints comes out, and you can see the lines in your paving again.</p></li><li><h3>Dirt and leaf stains.</h3><p>Mud splash, gum leaf tannin and general grime come off, and the surface dries back to its real colour.</p></li></ul><p class="prose" style="margin-top:16px">Oil is the stubborn one. Some stains come right out, some fade a long way, and we'll tell you which yours is before we quote.</p></div><figure class="shot bleed-r"><div class="frame frame--3x2">${jobPic(p, "nusm-12-wall-3x2", [1600, 1200, 800], 1600, 1067, wallMidAlt, { eager: true, sizes: "(max-width: 860px) 100vw, 58vw" })}</div><figcaption class="caption">Don's job, halfway along a block retaining wall. Grey on the left, the block's own colour on the right.</figcaption></figure></div></section>
 ${sound("Sound like your driveway?", ["Black and slippery after winter", "Tyre marks where the car turns in", "Oil drips under where you park", "Green in the shade by the fence", "Moss and weeds in the joints", "Leaf stain from the tree out front", "Grey and tired, and you're selling soon", "Paths you're nervous walking on in the rain"])}
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How we do it", [
@@ -362,9 +419,9 @@ ${faq("Driveway questions", [
   ["How long does a driveway take, and when can I drive on it?", "<p>Concrete is usually dry enough to walk on soon after, depending on sun and shade. We'll give you a sense of the job when we see it.</p>"],
   ["Should I seal it afterwards?", `<p>If you want it to stay looking good, it's worth thinking about. Sealing straight after a clean locks the colour in. <a href="${p}concrete-sealing/">More on sealing →</a></p>`],
 ])}
-${others(p, "pressure")}
+${others(p, "driveway")}
 </div>
-${quoteBlock({ prefix: p, page: "pressure-cleaning", h2: "Let's get the black off your driveway", selected: "pressure" })}
+${quoteBlock({ prefix: p, page: "pressure-cleaning", h2: "Let's get the black off your driveway", selected: "driveway" })}
 </div>`;
   write("pressure-cleaning/index.html", doc({
     prefix: p,
@@ -372,11 +429,11 @@ ${quoteBlock({ prefix: p, page: "pressure-cleaning", h2: "Let's get the black of
     page: "pressure-cleaning",
     nav: "services",
     bodyClass: "page-pressure",
-    title: "High Pressure Cleaning Central Coast | Don's",
-    description: "High pressure cleaning on the Central Coast. Tyre marks, black algae and moss off concrete, pavers and brick. Free quotes, 7 days, 7am to 5pm.",
+    title: "Driveway Pressure Cleaning Central Coast | Don's",
+    description: "Driveway and path pressure cleaning on the Central Coast. Tyre marks, black algae and moss off concrete, pavers and brick. Free quotes, 7 days.",
     og: "og-pressure-cleaning-1200x630.jpg",
-    ogAlt: "Pavers mid high-pressure clean, dirty beside a freshly cleaned strip.",
-    crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "High pressure cleaning" }]),
+    ogAlt: wallMidAlt,
+    crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "Driveways & paths" }]),
     main,
   }));
 }
@@ -391,7 +448,7 @@ ${hero({
   lead: "We get the black and green off render, painted brick and eaves without taking your paint with it.",
   formHtml: form({ prefix: p, page: "mould-removal", heading: "Send a photo of the wall", selected: "mould", photosFirst: true, hero: true }),
 })}
-<section class="section"><div class="wrap prep-grid"><figure class="shot"><div class="frame frame--3x2">${picture({ prefix: p, base: "images/photos/jobs/mould-hero", widths: [1600, 1200, 800], width: 1600, height: 1067, alt: mouldAlt, eager: true, sizes: "(max-width: 860px) 100vw, 46vw" })}</div><figcaption class="caption">Black mould on the left, clean blocks on the right.</figcaption></figure><div class="prose"><h2>Why it comes back on the Coast</h2><p>Mould and algae love three things, and the Coast hands out all three. Humid air off the ocean and the lakes. Shade from the house next door, the fence or the tree you'd never cut down. And damp that sits on a south-facing wall for days after rain.</p><p>Salt air doesn't help either. It leaves a film on render and paint that holds moisture, and a wall that stays damp grows something.</p><p>So it comes back. How fast depends on your wall: a sunny, breezy one can stay clean for a long while, a shaded one much sooner. Cleaning it before it gets a hold is easier on the paint and on your wallet.</p></div></div></section>
+<section class="section"><div class="wrap"><div class="prose"><h2>Why it comes back on the Coast</h2><p>Mould and algae love three things, and the Coast hands out all three. Humid air off the ocean and the lakes. Shade from the house next door, the fence or the tree you'd never cut down. And damp that sits on a south-facing wall for days after rain.</p><p>Salt air doesn't help either. It leaves a film on render and paint that holds moisture, and a wall that stays damp grows something.</p><p>So it comes back. How fast depends on your wall: a sunny, breezy one can stay clean for a long while, a shaded one by the lake much sooner. Cleaning it before it gets a hold is easier on the paint and on your wallet.</p><p>Every wall is different, so the quickest way to a straight answer is a photo. Take one from a few steps back and one up close, and send them through.</p><p class="more-link"><a href="#hero-form">Send a photo of the wall →</a></p></div></div></section>
 ${sound("Sound like your walls?", ["Black spots spreading on the south side", "Green streaks under the eaves", "The wall behind the hot water system", "Grey film on painted brick", "Mould on the retaining wall by the drive", "It came back after you scrubbed it", "The house is going on the market", "The paint's fine, the wall just looks dirty"])}
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How we do it", [
@@ -425,7 +482,7 @@ ${quoteBlock({ prefix: p, page: "mould-removal", h2: "Send us a photo of the wal
     title: "Exterior Mould Removal Central Coast | Don's",
     description: "Exterior mould removal on the Central Coast. Black and green growth off render, painted brick and eaves, without stripping the paint. Free quotes.",
     og: "og-mould-removal-1200x630.jpg",
-    ogAlt: "Before and after mould removal on a retaining wall.",
+    ogAlt: "Exterior mould removal on the Central Coast.",
     crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "Walls & render" }]),
     main,
   }));
@@ -433,16 +490,15 @@ ${quoteBlock({ prefix: p, page: "mould-removal", h2: "Send us a photo of the wal
 
 function softWash() {
   const p = "../";
-  const softAlt = "Masonry retaining wall mid-clean: dirty on one side, rinsed bright on the other, hedge and wand in frame.";
   const main = `
 ${hero({
   angle: "1deg",
   fade: true,
   h1: "House soft washing on the Central Coast.",
-  lead: "We wash the whole outside of your house at low pressure, so the grime, cobwebs and grey film come off and the paint stays on.",
+  lead: "We wash the outside walls of your house at low pressure, so the grime, cobwebs and grey film come off and the paint stays on.",
   formHtml: form({ prefix: p, page: "house-soft-wash", heading: "Free quote for your house wash", selected: "soft-wash", hero: true }),
 })}
-<section class="section"><div class="wrap split"><div class="prose"><h2>Soft, not blasted</h2><p>A house isn't a driveway. Paint, render, weatherboards, window seals and flyscreens don't like a high pressure jet, and blasting a wall can leave it looking worse than before: stripes, bare patches, water behind the cladding.</p><p>A soft wash does it the other way round. A cleaning wash goes on at low pressure and does the work, breaking down the grime, cobwebs and the grey and green film that builds up on the Coast. Then it all gets rinsed off, top to bottom, at a pressure the paint can handle.</p><p>It's the same idea we use on a mouldy wall, just over the whole house. If one wall is black with mould, we'll treat that patch properly while we're there.</p><p class="note">low pressure, proper wash</p></div><figure class="shot"><div class="frame frame--3x2">${picture({ prefix: p, base: "images/photos/jobs/mould-split", widths: [1600, 1200, 800], width: 1600, height: 900, alt: softAlt, eager: true, sizes: "(max-width: 860px) 100vw, 46vw" })}</div><figcaption class="caption">Example photo of a masonry wall mid-clean. A whole-house wash looks the same idea: low pressure, top to bottom.</figcaption></figure></div></section>
+<section class="section"><div class="wrap split"><div class="prose"><h2>Soft, not blasted</h2><p>A house isn't a driveway. Paint, render, window seals and flyscreens don't like a high pressure jet, so a soft wash puts the cleaning wash on at low pressure, lets it do the work, then rinses it off gently. The grime comes off and the paint stays on.</p><p>It's for the outside walls of the house: render, brick, painted walls and cladding, the cobwebs under the eaves, and the grey and green film that builds up on the Coast. If one wall is black with mould, we'll treat that patch properly while we're there.</p><p>We wash the walls, eaves and windows from the gutters down.</p></div><figure class="shot"><div class="frame frame--3x2">${jobPic(p, "nusm-12-wall-3x2", [1600, 1200, 800], 1600, 1067, wallMidAlt, { eager: true, sizes: "(max-width: 860px) 100vw, 46vw" })}</div><figcaption class="caption">Don's job: a block retaining wall halfway through a clean, grey on the left and clean on the right. It's a garden wall, not a house wash, and it shows the difference one clean makes.</figcaption></figure></div></section>
 ${sound("Sound like your house?", ["Grey film over the paint", "Cobwebs and spider marks under the eaves", "Green streaks down the shady side", "Dirt splash along the bottom of the walls", "Salt haze on the side facing the water", "Dusty window frames and flyscreens", "Selling soon, or the house is going on the market", "You'd rather wash it than paint it"])}
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How we do it", [
@@ -474,8 +530,8 @@ ${quoteBlock({ prefix: p, page: "house-soft-wash", h2: "Let's give the house a w
     bodyClass: "page-soft-wash",
     title: "House Soft Wash Central Coast | Don's Outdoor Cleaning",
     description: "House soft washing on the Central Coast. Low pressure and the right wash for render, brick and cladding, so the grime goes and the paint stays.",
-    og: "og-mould-removal-1200x630.jpg",
-    ogAlt: "Masonry wall mid-clean, dirty on one side and rinsed bright on the other.",
+    og: "og-house-soft-wash-1200x630.jpg",
+    ogAlt: wallMidAlt,
     crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "House exterior" }]),
     main,
   }));
@@ -483,6 +539,9 @@ ${quoteBlock({ prefix: p, page: "house-soft-wash", h2: "Let's give the house a w
 
 function sealing() {
   const p = "../";
+  const sealBeforeAlt = "A faded salmon-pink stamped concrete driveway with a curved edge, lawn on both sides, a white gate on the left and a garage door behind.";
+  const sealAfterAlt = "The same stamped driveway after a colour seal, now an even, deeper terracotta, curving past the lawn to the garage door.";
+  const patioLifestyleAlt = "A long covered patio with a charcoal herringbone-pattern concrete floor beside a brick house, garden beds and a green bin on the right, and outdoor chairs in the sun beyond.";
   const main = `
 ${hero({
   angle: "-1deg",
@@ -490,8 +549,9 @@ ${hero({
   lead: "We clean your driveway, path or patio properly first, then seal it so stains sit on top instead of soaking in.",
   formHtml: form({ prefix: p, page: "concrete-sealing", heading: "Free quote for your patio", selected: "sealing", hero: true }),
 })}
-<figure class="full-bleed"><div class="frame frame--16x9">${picture({ prefix: p, base: "images/photos/jobs/sealing-path", widths: [1600, 1200, 800], width: 1600, height: 900, alt: sealAlt, eager: true })}</div><figcaption class="caption wrap">A freshly colour-sealed stamped concrete patio beside the house.</figcaption></figure>
-<section class="section"><div class="wrap"><h2>Clear or colour?</h2><p class="prose">Clear if you like the colour, tinted if it's faded. Here's how to pick.</p><div class="two-col"><div><h3>Clear sealer</h3><ul><li>Keeps the colour you've already got</li><li>Brings up the stones in exposed aggregate</li><li>Best when the concrete's in decent nick and just needs protecting</li></ul></div><div><h3>Colour sealer</h3><ul><li>Brings back faded or patchy coloured concrete</li><li>Evens out the look of an old slab</li><li>A tint where the sun has washed the colour out</li></ul></div></div><p class="prose" style="margin-top:22px">Either way, a seal wears with sun and car traffic, so it needs doing again from time to time, depending on the product and how much sun the concrete gets.</p></div></section>
+<section class="section"><div class="wrap"><div class="ba-pair">${workFrame(p, "gfg-01-seal", "Before", "4x5", [800, 600], 800, 1000, sealBeforeAlt, true)}${workFrame(p, "gfg-02-seal", "After", "4x5", [800, 600], 800, 1000, sealAfterAlt, true)}</div><p class="caption">Don's job: a stamped concrete driveway, faded before, then colour sealed in terracotta.</p></div></section>
+<section class="section section--light"><div class="wrap"><h2>Clear or colour?</h2><p class="prose">Clear if you like the colour, tinted if it's faded. Here's how to pick.</p><div class="two-col"><div><h3>Clear sealer</h3><ul><li>Keeps the colour you've already got</li><li>Brings up the stones in exposed aggregate</li><li>Best when the concrete's in decent nick and just needs protecting</li></ul></div><div><h3>Colour sealer</h3><ul><li>Brings back faded or patchy coloured concrete</li><li>Evens out the look of an old slab</li><li>A tint where the sun has washed the colour out</li></ul></div></div><p class="prose" style="margin-top:22px">Either way, a seal wears with sun and car traffic, so it needs doing again from time to time, depending on the product and how much sun the concrete gets.</p></div></section>
+<figure class="full-bleed"><div class="frame frame--16x9">${jobPic(p, "gfg-04-patio-16x9", [1200, 800], 1200, 675, patioLifestyleAlt, { eager: true })}</div><figcaption class="caption wrap">Don's job: a charcoal herringbone-pattern patio under a covered area, finished.</figcaption></figure>
 ${sound("Sound like your concrete?", ["Colour's faded to a dull grey", "Exposed aggregate has lost its shine", "Patchy where the old sealer's worn off", "Coloured driveway gone pale in the sun", "Stains soak straight in", "Water sits in the surface instead of beading", "You've just had it cleaned and want it to stay that way", "The patio looks tired next to the new outdoor setting"])}
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How we do it", [
@@ -525,7 +585,7 @@ ${quoteBlock({ prefix: p, page: "concrete-sealing", h2: "Let's bring the colour 
     description: "Clear and colour concrete sealing on the Central Coast. We clean first, then seal driveways, paths and exposed aggregate. Free local quotes.",
     og: "og-concrete-sealing-1200x630.jpg",
     ogAlt: "A freshly colour-sealed stamped concrete patio.",
-    crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "Concrete colour and clear sealing" }]),
+    crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "Patios & concrete" }]),
     main,
   }));
 }
@@ -546,7 +606,7 @@ ${hero({
 <div class="layer layer--prep"><span>prep</span></div>
 <div class="layer layer--slab"><span>concrete slab</span></div>
 </figure><div><p class="caption">A typical system.</p><p class="vh">Cut-away diagram of a typical epoxy floor, from the concrete slab up through prep, base coat, flake and top coat.</p><p class="prose" style="margin-top:16px">Five layers, from the slab up. The names are a typical system, not a promise of one brand or one look. Don is Dulux accredited for epoxy flake flooring.</p></div></div></section>
-<section class="section section--light section--snug"><div class="wrap prep-grid"><div class="prose"><h2>Prep is the job</h2><p>Most epoxy floors that fail, fail because of the prep, not the epoxy. Oil in the concrete, old paint and a smooth, sealed surface all stop it gripping. Getting the slab right is most of the work and most of what changes the price, which is why we like to see the floor before we quote.</p><p>Moisture matters too. Concrete that draws damp up from below can push a coating off. We check the slab before we start, and if it's too damp, we'll tell you rather than coat it anyway.</p><p>Then it needs time. Epoxy cures in stages: light foot traffic first, then the car a while later. Plan on having the garage empty for the whole job.</p></div><figure class="shot"><div class="frame frame--3x2">${picture({ prefix: p, base: "images/photos/jobs/epoxy-flake", widths: [1600, 1200, 800], width: 1600, height: 1067, alt: epoxyAlt, eager: true, sizes: "(max-width: 860px) 100vw, 48vw" })}</div><figcaption class="caption">A real flake finish from a completed job.</figcaption></figure></div></section>
+<section class="section section--light section--snug"><div class="wrap"><h2>Prep is the job</h2><div class="epoxy-seq">${workFrame(p, "gfg-05-epoxy", "Before", "3x2", [1600, 1200, 800], 1600, 1067, "A bare concrete garage floor with dark patches and stains, a paint tin in the middle, metal shelves of stored gear on the left and white stairs at the back.", true)}${workFrame(p, "gfg-09-epoxy", "Base coat", "3x2", [1600, 1200, 800], 1600, 1067, "The same garage floor after a smooth grey base coat, with the shelves still along the left wall and the white stairs at the back.", false)}${workFrame(p, "gfg-07-epoxy", "Finished", "3x2", [1200, 800], 1200, 800, "The finished garage floor: grey and white flake epoxy running back to a small set of white steps.", false)}</div><p class="note">wipes clean</p><div class="prose" style="margin-top:20px"><p>Most epoxy floors that fail, fail because of the prep, not the epoxy. Oil in the concrete, old paint and a smooth, sealed surface all stop it gripping. Getting the slab right is most of the work and most of what changes the price, which is why we like to see the floor before we quote.</p><p>Moisture matters too. Concrete that draws damp up from below can push a coating off. We check the slab before we start, and if it's too damp, we'll tell you rather than coat it anyway.</p><p>Then it needs time. Epoxy cures in stages: light foot traffic first, then the car a while later. Plan on having the garage empty for the whole job.</p><p>Don is Dulux accredited for epoxy flake flooring.</p></div></div></section>
 ${sound("Sound like your garage?", ["Grey dust on everything", "Oil stain under the car", "Hairline cracks across the slab", "Old paint peeling off in patches", "Hard to sweep, never looks clean", "You've turned it into a gym or workshop", "Tyre marks where the car sits", "It's the first thing you see from the street"], false)}
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How we do it", [
@@ -562,7 +622,7 @@ ${suits(
 ${maintain("An epoxy floor needs a sweep and a mop, not a pressure clean, so ask us what keeps it looking new.", p)}
 ${faq("Epoxy questions", [
   ["How much does an epoxy garage floor cost?", "<p>It depends on the size of the garage, the state of the slab and the finish you pick. Prep makes the biggest difference. Send us a photo and the rough size for a free quote.</p>"],
-  ["What finishes can I choose?", "<p>The photo here is a real flake finish from a job Don completed. Tell us the look you're after and we'll say if it's one we lay.</p>"],
+  ["What finishes can I choose?", "<p>The photos here are from a real flake job Don completed. Tell us the look you're after and we'll say if it's one we lay.</p>"],
   ["How long before I can park on it?", "<p>Foot traffic comes first, the car later. We'll tell you the timing for your floor on the day.</p>"],
   ["Will it peel?", "<p>Peeling usually comes down to prep or damp in the slab, which is why we spend the time on both.</p>"],
   ["Is epoxy slippery?", "<p>A smooth gloss can be slick when wet. Flake adds some grip.</p>"],
@@ -577,11 +637,11 @@ ${quoteBlock({ prefix: p, page: "epoxy-floors", h2: "Let's have a look at the sl
     page: "epoxy-floors",
     nav: "services",
     bodyClass: "page-epoxy",
-    title: "Epoxy Flake Flooring Central Coast | Don's Outdoor Cleaning",
-    description: "Dulux-accredited epoxy flake flooring on the Central Coast. Proper slab prep and a floor that wipes clean. Send a photo for a free quote.",
+    title: "Epoxy Garage Floors Central Coast | Don's Outdoor Cleaning",
+    description: "Dulux accredited epoxy flake garage floors on the Central Coast. Proper slab prep and a floor that wipes clean. Send a photo for a free quote.",
     og: "og-epoxy-floors-1200x630.jpg",
     ogAlt: "Fresh epoxy flake flooring from a completed job.",
-    crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "Epoxy flake flooring" }]),
+    crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "Garage floors" }]),
     main,
   }));
 }
@@ -591,22 +651,21 @@ function areas() {
   const main = `
 ${hero({
   angle: "1deg",
-  h1: "Central Coast NSW first,<br>within about 100 km.",
-  lead: "High pressure cleaning, mould removal, soft washing, sealing and epoxy flake floors, from Killarney Vale.",
+  h1: "Pressure cleaning and sealing across the Central Coast, Newcastle and Northern Sydney.",
+  lead: "We're based in Killarney Vale and work right across the Central Coast, travelling up to 100 km for driveways, houses, patios and garage floors.",
   formHtml: form({ prefix: p, page: "service-areas", heading: "Is my suburb covered?", suburbFirst: true, hero: true }),
 })}
 <section class="section"><div class="wrap">
 <div class="areas-board">
-<article class="region-row" id="central-coast"><a class="region-label" href="#central-coast"><span class="dot dot--lg" aria-hidden="true"></span>Central Coast</a><div><h2>Central Coast NSW</h2><p>Home base in Killarney Vale. Most of the driveways, walls, soft washes and garage floors sit on the Coast, within about 100 km.</p></div></article>
-<article class="region-row" id="newcastle"><a class="region-label" href="#newcastle"><span class="dot" aria-hidden="true"></span>Newcastle</a><div><h2>Newcastle</h2><p>Up the M1 for driveways, mouldy walls, soft washing and garage floors. Ring first and we'll tell you straight if we can get there.</p></div></article>
-<article class="region-row" id="northern-sydney"><a class="region-label" href="#northern-sydney"><span class="dot" aria-hidden="true"></span>Northern Sydney</a><div><h2>Northern Sydney</h2><p>Down the freeway for high pressure cleaning, sealing, mould removal, soft washing and epoxy flake floors.</p></div></article>
+<article class="region-row" id="central-coast"><a class="region-label" href="#central-coast"><span class="dot dot--lg" aria-hidden="true"></span>Central Coast</a><div><h2>Central Coast</h2><p>Home base is Killarney Vale, and the Coast is where most of our jobs are. Pressure cleaning, house soft washing, mould removal, sealing and epoxy, from the peninsula to the lakes.</p></div></article>
+<article class="region-row" id="newcastle"><a class="region-label" href="#newcastle"><span class="dot" aria-hidden="true"></span>Newcastle</a><div><h2>Newcastle</h2><p>Up the M1 for driveways, house washes, mouldy walls and garage floors in Newcastle, all inside our 100 km.</p></div></article>
+<article class="region-row" id="northern-sydney"><a class="region-label" href="#northern-sydney"><span class="dot" aria-hidden="true"></span>Northern Sydney</a><div><h2>Northern Sydney</h2><p>Down the freeway to Hornsby, the upper North Shore and around, inside our 100 km. The same driveway, house wash, mould, sealing and epoxy work we do on the Coast.</p></div></article>
 </div>
 <p class="closer">Not sure we reach you? <a href="tel:0428652356">Call and ask.</a></p>
-<figure class="areas-photo"><div class="frame frame--21x9">${picture({ prefix: p, base: "images/photos/jobs/areas-shot", widths: [1600, 1200, 800], width: 1600, height: 900, alt: areasAlt, sizes: "100vw" })}</div><figcaption class="caption wrap">A sealed driveway job on the Coast.</figcaption></figure>
 </section>
 ${faq("Getting to you", [
-  ["How far do you go?", "<p>Central Coast NSW is first, within about 100 km of Killarney Vale. We also head up to Newcastle and down to Northern Sydney. If you're further out, ring us and we'll tell you straight if we can get there.</p>"],
-  ["Do you work weekends?", "<p>We're available 7 days, 7am to 5pm.</p>"],
+  ["How far do you go?", "<p>Up to 100 km from Killarney Vale. The Central Coast comes first, and that range takes in Newcastle and Northern Sydney. Further than that, ring us and we'll tell you straight.</p>"],
+  ["Do you work weekends?", "<p>Yes. We work 7 days, 7am to 5pm.</p>"],
   ["What should I send with the suburb?", "<p>A photo of the surface and a rough size is usually enough to start a quote.</p>"],
 ])}
 ${quoteBlock({ prefix: p, page: "service-areas", h2: "Tell us where the job is" })}`;
@@ -616,9 +675,8 @@ ${quoteBlock({ prefix: p, page: "service-areas", h2: "Tell us where the job is" 
     page: "service-areas",
     nav: "areas",
     bodyClass: "page-areas",
-    title: "Central Coast NSW, Newcastle & Northern Sydney | Don's",
-    description: "High pressure cleaning, mould removal, soft washing, sealing and epoxy flake floors across Central Coast NSW within about 100 km, plus Newcastle and Northern Sydney.",
-    ogAlt: "Freshly colour-sealed concrete driveway at a Central Coast property.",
+    title: "Central Coast, Newcastle & Northern Sydney | Don's",
+    description: "Based in Killarney Vale and travelling up to 100 km: the Central Coast first, plus Newcastle and Northern Sydney. Check your suburb.",
     crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Service areas" }]),
     main,
   }));
@@ -629,11 +687,11 @@ function about() {
   const main = `
 ${hero({
   angle: "-1deg",
-  h1: "Don's Outdoor Cleaning, based in Killarney Vale.",
-  lead: "High pressure cleaning, exterior mould removal, house soft washing, concrete sealing and epoxy flake floors across the Central Coast NSW.",
+  h1: "A locally owned outdoor cleaning business on the Central Coast.",
+  lead: "Don's Outdoor Cleaning cleans, washes and seals driveways, houses, patios and garage floors around the Coast from a base in Killarney Vale.",
   formHtml: form({ prefix: p, page: "about", heading: "Free quote", hero: true }),
 })}
-<section class="section section--snug"><div class="wrap about-top"><div class="note-card"><p>Thanks for having a look. We're a local business, so the job you book is the job we turn up to do. Send a photo and we'll tell you honestly what it needs.</p><p class="signoff">Don</p></div><div class="story"><h2>The short story</h2><p>Don's Outdoor Cleaning does five jobs that belong together: high pressure cleaning, house soft washing, exterior mould removal, concrete colour and clear sealing, and epoxy flake floors. One call covers the clean and the finish that protects it.</p><p>The business belongs to Don, and it's based in Killarney Vale. We work up and down the Coast first, and travel up to 100 km, so Newcastle and Northern Sydney are in reach too. We carry $20 million public liability cover, and we're Dulux accredited for epoxy flake flooring.</p><p>Most jobs start the same way: someone looks at a black driveway or a green wall and wonders if it'll ever come back. More often than you'd think, it does.</p></div></div></section>
+<section class="section section--snug"><div class="wrap about-top"><div class="note-card"><p>Thanks for having a look. We're a local business, so the job you book is the job we turn up to do. Send a photo and we'll tell you honestly what it needs.</p><p class="signoff">Don</p></div><div class="story"><h2>The short story</h2><p>Don's Outdoor Cleaning does five jobs that belong together: pressure cleaning, house soft washing, exterior mould removal, concrete colour and clear sealing, and epoxy flake floors. One call covers the clean and the finish that protects it.</p><p>The business belongs to Don, and it's based in Killarney Vale. We work up and down the Coast first, and travel up to 100 km, so Newcastle and Northern Sydney are in reach too. We carry $20 million public liability cover, and we're Dulux accredited for epoxy flake flooring.</p><p>Most jobs start the same way: someone looks at a black driveway or a green wall and wonders if it'll ever come back. More often than you'd think, it does.</p></div></div></section>
 <section class="section section--light section--snug"><div class="wrap"><h2>How we look after your place</h2><ul class="approach"><li><h3>Plants and furniture first.</h3><p>Pot plants get moved, garden beds get covered or rinsed, and outdoor furniture goes somewhere dry.</p></li><li><h3>The right pressure for the surface.</h3><p>Concrete gets the full force, render and paint get a gentle touch, and we set up for what's there.</p></li><li><h3>A clear quote.</h3><p>You know what's included, clean only, clean and seal, or the full floor, before anything is booked.</p></li><li><h3>Clean up after.</h3><p>Paths rinsed, edges tidied, and your place left the way we found it, minus the grime.</p></li></ul></div></section>
 <div class="hose-run"><div class="hose-run__body">
 ${steps("From first call to finished", [
@@ -645,8 +703,8 @@ ${steps("From first call to finished", [
   ["Walk-through.", "We look at it together and explain dry or cure times and simple aftercare."],
   ["Keeping it clean.", "A return visit when it's due, if you'd like one."],
 ], { long: true })}
-<section class="section section--light"><div class="wrap"><h2>Business details</h2><dl class="defs"><div><dt>Trading name</dt><dd>Don's Outdoor Cleaning</dd></div><div><dt>Legal name</dt><dd>DLSL Pty Ltd</dd></div><div><dt>ABN</dt><dd>56 627 128 385</dd></div><div><dt>Based in</dt><dd>Killarney Vale, Central Coast NSW</dd></div><div><dt>Areas</dt><dd>Central Coast NSW within about 100 km, Newcastle and Northern Sydney</dd></div><div><dt>Hours</dt><dd>7 days, 7am to 5pm</dd></div><div><dt>Public liability</dt><dd>$20 million</dd></div><div><dt>Accreditation</dt><dd>Dulux accredited for epoxy flake flooring</dd></div><div><dt>Phone</dt><dd><a href="tel:0428652356">0428 652 356</a></dd></div><div><dt>Email</dt><dd><a href="mailto:donsoutdoorcleaning2017@gmail.com">donsoutdoorcleaning2017@gmail.com</a></dd></div></dl></div></section>
-<section class="section"><div class="wrap reviews"><h2>Reviews on hipages</h2><p>5.0 from 83 ratings on hipages.</p><p class="more-link"><a href="https://hipages.com.au/connect/donsoutdoorcleaning" target="_blank" rel="noopener noreferrer">Read what customers say about us on hipages →</a></p></div></section>
+<section class="section section--light"><div class="wrap"><h2>Business details</h2><dl class="defs"><div><dt>Trading name</dt><dd>Don's Outdoor Cleaning</dd></div><div><dt>Business entity</dt><dd>DLSL Pty Ltd</dd></div><div><dt>ABN</dt><dd>56 627 128 385</dd></div><div><dt>Insurance</dt><dd>Public liability, $20 million</dd></div><div><dt>Accreditation</dt><dd>Dulux accredited, epoxy flake flooring</dd></div><div><dt>Based in</dt><dd>Killarney Vale, Central Coast NSW</dd></div><div><dt>Areas</dt><dd>Central Coast first, up to 100 km (including Newcastle and Northern Sydney)</dd></div><div><dt>Hours</dt><dd>7 days, 7am to 5pm</dd></div><div><dt>Phone</dt><dd><a href="tel:0428652356">0428 652 356</a></dd></div><div><dt>Email</dt><dd><a href="mailto:donsoutdoorcleaning2017@gmail.com">donsoutdoorcleaning2017@gmail.com</a></dd></div></dl></div></section>
+<section class="section"><div class="wrap reviews"><p class="more-link"><a href="https://hipages.com.au/connect/donsoutdoorcleaning" target="_blank" rel="noopener noreferrer">Read what customers say about us on hipages →</a></p></div></section>
 </div>
 ${quoteBlock({ prefix: p, page: "about", h2: "Let's take a look at the job" })}
 </div>`;
@@ -668,8 +726,9 @@ function contact() {
   const main = `
 ${hero({
   angle: "0deg",
-  h1: "Get a free quote for your driveway, walls, patio or garage floor.",
-  lead: "Send a few details and a photo if you can, and Don will come back to you with a price. Call or text 0428 652 356, 7 days, 7am to 5pm.",
+  h1: "Get a free quote for your driveway, walls, house, patio or garage floor.",
+  lead: "Send a few details and a photo if you can, and we'll come back to you with a price.",
+  extra: `<a class="big-phone" href="tel:0428652356">0428 652 356</a>`,
   call: false,
   formHtml: form({
     prefix: p,
@@ -700,7 +759,7 @@ ${faq("Before you send it", [
     nav: "contact",
     bodyClass: "page-contact",
     title: "Contact Us for a Free Quote | Don's Outdoor Cleaning",
-    description: "Call or text 0428 652 356, 7 days from 7am to 5pm, or send a photo for a free quote on high pressure cleaning, mould removal, soft washing, sealing or epoxy flake floors.",
+    description: "Call or text 0428 652 356, 7 days, 7am to 5pm, or send a photo for a free quote on pressure cleaning, soft washing, sealing or epoxy floors.",
     crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Contact Us" }]),
     hideDock: true,
     main,
@@ -771,14 +830,14 @@ ${hero({
   h1: "Got it, thanks.",
   lead: "Your job's come through to us. We'll be in touch to talk it over.",
 })}
-<section class="section"><div class="wrap thanks-next"><p>If it's easier, ring or text <a href="tel:0428652356">0428 652 356</a>.</p><p class="more-link"><a href="${p}">Back to the home page →</a></p></div></section>`;
+<section class="section"><div class="wrap thanks-next"><p>If it's easier, ring or text <a href="tel:0428652356">0428 652 356</a>.</p><p class="more-link"><a href="${p}">Back to the home page →</a> · <a href="${p}our-work/">See before and after photos →</a></p></div></section>`;
   write("thanks/index.html", doc({
     prefix: p,
     path: "/thanks/",
     page: "thanks",
     nav: "",
     bodyClass: "page-thanks",
-    title: "Quote sent | Don's Outdoor Cleaning",
+    title: "Thanks | Don's Outdoor Cleaning",
     description: "Your quote request has come through to Don's Outdoor Cleaning. We'll be in touch.",
     noindex: true,
     quoteTo: `${p}contact/`,
@@ -792,6 +851,7 @@ mould();
 softWash();
 sealing();
 epoxy();
+ourWork();
 areas();
 about();
 contact();
