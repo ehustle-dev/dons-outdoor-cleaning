@@ -750,6 +750,11 @@ textarea { min-height: 110px; resize: vertical; }
   font-size: var(--fs-h3);
 }
 .work-grid .work-card .caption { margin-top: 10px; color: var(--muted); font-size: var(--fs-small); }
+.work-grid .work-card .shot--detail {
+  margin-top: 18px;
+  max-width: 22rem;
+}
+.work-grid .work-card .shot--detail .caption { margin-top: 8px; }
 .work-grid .work-card--wide { grid-column: 1 / -1; }
 .epoxy-seq {
   display: grid;
@@ -946,49 +951,35 @@ h2, h3 { hyphens: none; }
   transform: rotate(-45deg);
 }
 
-/* Epoxy cut-away */
+/* Epoxy layer diagram (unlabelled SVG + HTML labels) */
 .layers-grid {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 32px;
   align-items: center;
 }
-.stack {
-  width: min(100%, 520px);
-  padding-right: 110px;
-  display: flex;
-  flex-direction: column;
+.epoxy-layers {
+  margin: 0;
+  width: min(100%, 640px);
 }
-.layer {
-  position: relative;
-  height: 48px;
-  display: flex;
-  align-items: center;
-}
-.layer span {
-  position: absolute;
-  left: calc(100% + 12px);
-  font-weight: 400;
-  white-space: nowrap;
-}
-.layer--top { width: calc(100% - 96px); margin-left: 48px; background: var(--white); box-shadow: inset 0 0 0 1px var(--deep); }
-.layer--flake {
-  width: calc(100% - 72px);
-  margin-left: 36px;
-  background-color: var(--white);
-  background-image: radial-gradient(circle, var(--deep) 0.7px, transparent 0.8px);
-  background-size: 8px 8px;
-}
-.layer--base { width: calc(100% - 48px); margin-left: 24px; background: var(--line); }
-.layer--prep {
-  width: calc(100% - 24px);
-  margin-left: 12px;
-  background-color: #d7dbe2;
-}
-.layer--slab {
+.epoxy-layers__diagram {
+  display: block;
   width: 100%;
-  background-color: #c5cad3;
+  height: auto;
 }
+.epoxy-layers__labels {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: var(--fs-small);
+}
+.epoxy-layers__labels li { margin: 0; }
+.epoxy-layers .caption { margin-top: 12px; }
 .prep-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -998,52 +989,54 @@ h2, h3 { hyphens: none; }
 .prep-grid .frame { box-shadow: inset 0 0 0 1px var(--line); }
 .prep-grid .frame img { object-position: 40% 80%; }
 
-/* North-to-south rail, each label on the same row as its list */
-.areas-board {
+/* Service areas: inline north-to-south coast line */
+.coast-line {
+  margin: 0 0 clamp(40px, 6vw, 72px);
+  max-width: 28rem;
+}
+.coast-line__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   position: relative;
   display: grid;
-  gap: 40px;
+  gap: 22px;
 }
-.areas-board::before {
+.coast-line__list::before {
   content: "";
   position: absolute;
   left: 9px;
-  top: 14px;
-  bottom: 14px;
+  top: 10px;
+  bottom: 10px;
   width: 2px;
   background: var(--deep);
 }
-.region-row {
+.coast-line__item {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 36px;
-  align-items: start;
+  gap: 4px;
+  padding-left: 2px;
 }
-.region-label {
-  display: flex;
+.coast-line__link {
+  display: inline-flex;
   align-items: center;
   gap: 16px;
-  white-space: nowrap;
+  text-decoration: none;
+  color: var(--deep);
   font-weight: 800;
   font-size: var(--fs-h3);
   line-height: 1.15;
   letter-spacing: -0.01em;
-  text-decoration: none;
-  color: var(--deep);
-  position: relative;
-  z-index: 1;
 }
-.region-label .dot {
+.coast-line__dot {
   width: 20px;
   height: 20px;
-  margin: 0;
   flex: none;
-  background: transparent;
-  box-shadow: none;
   display: grid;
   place-items: center;
 }
-.region-label .dot::after {
+.coast-line__dot::after {
   content: "";
   width: 14px;
   height: 14px;
@@ -1051,24 +1044,30 @@ h2, h3 { hyphens: none; }
   background: var(--deep);
   box-shadow: 0 0 0 5px var(--white);
 }
-.region-label .dot--lg::after { width: 20px; height: 20px; }
-.region-row h2 {
-  font-size: var(--fs-h3);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  margin: 0;
+.coast-line__dot--home::after {
+  width: 20px;
+  height: 20px;
+}
+.coast-line__note {
+  margin: 0 0 0 36px;
+}
+.suburbs-heading {
+  margin: 20px 0 0;
+  font-weight: 800;
+  font-size: var(--fs-small);
+  color: var(--muted);
 }
 .suburbs {
   list-style: none;
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px 16px;
   color: var(--muted);
   font-size: var(--fs-small);
+  font-weight: 400;
 }
-.areas-photo { margin-top: 32px; }
 .page-areas .hero__text { width: 100%; }
 .page-areas .hero h1 {
   max-width: none;
@@ -1077,8 +1076,12 @@ h2, h3 { hyphens: none; }
   letter-spacing: -0.03em;
 }
 
-.region, #hero-form, #quote { scroll-margin-top: 96px; }
-.region + .region { border-top: 0; }
+.region, #hero-form, #quote, #central-coast, #newcastle, #northern-sydney { scroll-margin-top: 96px; }
+.region + .region {
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-top: clamp(40px, 6vw, 64px);
+  border-top: 1px solid var(--line);
+}
 .region .closer { margin-top: 18px; font-weight: 800; }
 
 /* About */
@@ -1298,10 +1301,8 @@ details[open] .plus { transform: rotate(45deg); }
   }
   .maintain .wrap { flex-direction: column; align-items: flex-start; }
   .note-card { width: 100%; }
-  .areas-board::before, .region-label { display: none; }
-  .region-row { grid-template-columns: 1fr; gap: 8px; }
-  .stack { width: 100%; padding-right: 148px; }
-  .layer span { position: absolute; left: calc(100% + 10px); margin-left: 0; white-space: nowrap; font-size: 0.8125rem; }
+  .suburbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coast-line { max-width: none; }
   .dock {
     display: grid;
     grid-template-columns: 1fr 1fr;
