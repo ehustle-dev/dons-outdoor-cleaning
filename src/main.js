@@ -165,17 +165,22 @@ function validate(form) {
 
 document.querySelectorAll("form.quote-form").forEach((form) => {
   form.addEventListener("submit", (event) => {
+    event.preventDefault();
     const honey = form.querySelector('[name="_honey"]');
-    if (honey?.value) {
-      event.preventDefault();
-      return;
-    }
+    if (honey?.value) return;
     if (!validate(form)) {
-      event.preventDefault();
       form.querySelector(".has-err input, .has-err textarea")?.focus();
       return;
     }
+    const status = form.querySelector(".form-status");
+    if (status) {
+      status.hidden = false;
+      status.textContent = `Thanks. Form sending is being connected. For now, call or text ${PHONE_PRETTY} and we'll look after the quote.`;
+    }
     const button = form.querySelector('[type="submit"]');
-    if (button) button.textContent = "Sending...";
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Thanks";
+    }
   });
 });
