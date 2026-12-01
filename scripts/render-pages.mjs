@@ -709,23 +709,14 @@ ${hero({
 <article class="region" id="central-coast">
 <h2>Central Coast</h2>
 <p>Home base is Killarney Vale, and the Coast is where most of our jobs are. Pressure cleaning, house soft washing, mould removal, sealing and epoxy, from the peninsula to the lakes.</p>
-<p class="suburbs-heading">Suburbs</p>
-<ul class="suburbs"><li>Killarney Vale</li><li>Bateau Bay</li><li>Long Jetty</li><li>The Entrance</li><li>The Entrance North</li><li>Berkeley Vale</li><li>Tumbi Umbi</li><li>Shelly Beach</li><li>Toowoon Bay</li><li>Chittaway</li><li>Tuggerah</li><li>Wyong</li><li>Gorokan</li><li>Toukley</li><li>Lake Haven</li><li>Budgewoi</li><li>Lake Munmorah</li><li>Hamlyn Terrace</li><li>Warnervale</li><li>Ourimbah</li><li>Lisarow</li><li>Niagara Park</li><li>Narara</li><li>Wyoming</li><li>Gosford</li><li>East Gosford</li><li>Springfield</li><li>Erina</li><li>Terrigal</li><li>Wamberal</li><li>Forresters Beach</li><li>Avoca Beach</li><li>Kincumber</li><li>Green Point</li><li>Saratoga</li><li>Umina Beach</li><li>Ettalong</li><li>Woy Woy</li><li>Kariong</li></ul>
-<p class="closer">Not listed? If it's within about 100 km of Killarney Vale, call and ask.</p>
 </article>
 <article class="region" id="newcastle">
 <h2>Newcastle</h2>
 <p>Up the M1 for driveways, house washes, mouldy walls and garage floors in Newcastle, all inside our 100 km.</p>
-<p class="suburbs-heading">Suburbs</p>
-<ul class="suburbs"><li>Newcastle</li><li>Hamilton</li><li>Merewether</li><li>Adamstown</li><li>Kotara</li><li>Mayfield</li><li>Wallsend</li></ul>
-<p class="closer">Not listed? If it's within about 100 km of Killarney Vale, call and ask.</p>
 </article>
 <article class="region" id="northern-sydney">
 <h2>Northern Sydney</h2>
 <p>Down the freeway to Hornsby, the upper North Shore and around, inside our 100 km. The same driveway, house wash, mould, sealing and epoxy work we do on the Coast.</p>
-<p class="suburbs-heading">Suburbs</p>
-<ul class="suburbs"><li>Hornsby</li><li>Asquith</li><li>Mount Colah</li><li>Berowra</li><li>Wahroonga</li><li>Turramurra</li><li>Pymble</li><li>Gordon</li><li>Lindfield</li><li>Roseville</li><li>Chatswood</li><li>Willoughby</li><li>Lane Cove</li><li>North Ryde</li><li>Epping</li><li>Pennant Hills</li><li>Cherrybrook</li></ul>
-<p class="closer">Not listed? If it's within about 100 km of Killarney Vale, call and ask.</p>
 </article>
 </div></section>
 ${faq("Getting to you", [
