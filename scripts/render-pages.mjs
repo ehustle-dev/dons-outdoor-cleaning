@@ -39,16 +39,17 @@ const ld = JSON.stringify({
 });
 
 const SURFACES = [
-  { key: "pressure", name: "High pressure cleaning", svc: "Driveways, paths and pavers", line: "Black, slippery or marked with tyres and oil.", href: "pressure-cleaning/", aria: "High pressure cleaning" },
-  { key: "mould", name: "Exterior mould removal", svc: "Walls, render and eaves", line: "Green on the shady side, black under the eaves.", href: "mould-removal/", aria: "Exterior mould removal" },
-  { key: "soft-wash", name: "House soft washing", svc: "Gentle wash for the whole house", line: "Paint, render and cladding that need a lighter touch.", href: "mould-removal/#soft-washing", aria: "House soft washing" },
-  { key: "sealing", name: "Concrete colour and clear sealing", svc: "Patios, paths and driveways", line: "Faded, dull, the stones gone grey.", href: "concrete-sealing/", aria: "Concrete colour and clear sealing" },
-  { key: "epoxy", name: "Epoxy flake flooring", svc: "Garage floors", line: "Dusty, cracked or soaking up every drip.", href: "epoxy-floors/", aria: "Epoxy flake flooring" },
+  { key: "pressure", name: "High pressure cleaning", svc: "Driveways, paths and pavers", line: "Black, slippery or marked with tyres and oil.", href: "pressure-cleaning/", aria: "Driveways & paths: pressure cleaning" },
+  { key: "mould", name: "Exterior mould removal", svc: "Walls, render and eaves", line: "Green on the shady side, black under the eaves.", href: "mould-removal/", aria: "Walls & render: mould removal" },
+  { key: "soft-wash", name: "House soft wash", svc: "House exterior", line: "Grey film, cobwebs and grime from the gutters down.", href: "house-soft-wash/", aria: "House exterior: house soft wash" },
+  { key: "sealing", name: "Concrete colour and clear sealing", svc: "Patios, paths and driveways", line: "Faded, dull, the stones gone grey.", href: "concrete-sealing/", aria: "Patios & concrete: colour and clear sealing" },
+  { key: "epoxy", name: "Epoxy flake flooring", svc: "Garage floors", line: "Dusty, cracked or soaking up every drip.", href: "epoxy-floors/", aria: "Garage floors: epoxy flooring" },
 ];
 
 const NAV_SURFACES = [
   { name: "Driveways & paths", svc: "High pressure cleaning", href: "pressure-cleaning/" },
-  { name: "Walls & house", svc: "Mould removal & soft washing", href: "mould-removal/" },
+  { name: "Walls & render", svc: "Mould removal", href: "mould-removal/" },
+  { name: "House exterior", svc: "House soft wash", href: "house-soft-wash/" },
   { name: "Patios & concrete", svc: "Colour and clear sealing", href: "concrete-sealing/" },
   { name: "Garage floors", svc: "Epoxy flake flooring", href: "epoxy-floors/" },
 ];
@@ -56,7 +57,7 @@ const NAV_SURFACES = [
 const CHIPS = [
   ["High pressure", "pressure"],
   ["Mould removal", "mould"],
-  ["Soft washing", "soft-wash"],
+  ["House wash", "soft-wash"],
   ["Sealing", "sealing"],
   ["Epoxy flake", "epoxy"],
   ["Not sure", "not-sure"],
@@ -127,8 +128,6 @@ function form(opts) {
 
 function surfaceIndex(prefix, omit) {
   const skip = new Set([omit].filter(Boolean));
-  if (omit === "mould") skip.add("soft-wash");
-  if (omit === "soft-wash") skip.add("mould");
   const rows = SURFACES.filter((s) => !skip.has(s.key)).map((s) => `<li><a href="${prefix}${s.href}" aria-label="${s.aria}"><span class="surfaces__name">${s.name}</span><span class="surfaces__meta"><span class="surfaces__svc">${s.svc}</span><span class="surfaces__line">${s.line}</span></span><span class="surfaces__arrow" aria-hidden="true">${arrowIcon}</span></a></li>`).join("");
   return `<ul class="surfaces">${rows}</ul>`;
 }
@@ -215,7 +214,7 @@ function footer(prefix) {
   return `<footer class="site-footer"><div class="wrap">
 <img class="footer-logo" src="${prefix}images/logo/dons-outdoor-cleaning-logo-white-plate-h128.png" srcset="${prefix}images/logo/dons-outdoor-cleaning-logo-white-plate-h128.webp" alt="Don's Outdoor Cleaning" width="148" height="128">
 <div class="footer-cols">
-<div><p class="col-title">Services</p><ul><li><a href="${prefix}pressure-cleaning/">High pressure cleaning</a></li><li><a href="${prefix}mould-removal/">Exterior mould removal</a></li><li><a href="${prefix}mould-removal/#soft-washing">House soft washing</a></li><li><a href="${prefix}concrete-sealing/">Concrete colour and clear sealing</a></li><li><a href="${prefix}epoxy-floors/">Epoxy flake flooring</a></li></ul></div>
+<div><p class="col-title">Services</p><ul><li><a href="${prefix}pressure-cleaning/">Driveways & paths</a></li><li><a href="${prefix}mould-removal/">Walls & render</a></li><li><a href="${prefix}house-soft-wash/">House exterior</a></li><li><a href="${prefix}concrete-sealing/">Patios & concrete</a></li><li><a href="${prefix}epoxy-floors/">Garage floors</a></li></ul></div>
 <div><p class="col-title">Company</p><ul><li><a href="${prefix}">Home</a></li><li><a href="${prefix}service-areas/">Service areas</a></li><li><a href="${prefix}about/">About</a></li><li><a href="${prefix}contact/">Contact Us</a></li><li><a href="${prefix}privacy/">Privacy</a></li></ul></div>
 <div><p class="col-title">Contact</p><ul><li><a href="tel:0428652356">0428 652 356</a></li><li><a href="mailto:donsoutdoorcleaning2017@gmail.com">donsoutdoorcleaning2017@gmail.com</a></li><li>Call or text, 7 days, 7am to 5pm</li></ul></div>
 <div><p class="col-title">Business</p><ul><li>DLSL Pty Ltd trading as Don's Outdoor Cleaning</li><li>ABN 56 627 128 385</li><li>Killarney Vale, Central Coast NSW</li><li>$20 million public liability</li><li>Dulux accredited for epoxy flake flooring</li><li>7 days, 7am to 5pm</li></ul></div>
@@ -300,8 +299,8 @@ ${photoHero({
   <figcaption class="caption wrap">A real driveway job on the Coast, ute and gear ready to start.</figcaption>
 </figure>
 <section class="section"><div class="wrap"><h2>What needs doing at your place?</h2>${surfaceIndex(p)}<p class="more-link"><a href="${p}contact/?service=not-sure">Not sure? Send a photo →</a></p></div></section>
-<section class="section section--light"><div class="wrap wall"><div><h2>Same wall, same visit.</h2><div class="prose"><p>Left is what shade and a wet Coast winter do to outdoor walls. Right is the same wall once the mould comes off. Soft washing handles the gentler house washes; high pressure handles the hard surfaces.</p><p class="more-link"><a href="${p}mould-removal/">More on mould removal and soft washing →</a></p></div></div><figure class="shot"><div class="frame frame--21x9 frame--pano">${picture({ prefix: p, base: "images/photos/jobs/mould-split", widths: [1600, 1200, 800], width: 1600, height: 900, alt: wallAlt, mobile: { base: "images/photos/jobs/mould-split-mobile", widths: [1200, 900, 600] } })}</div><figcaption class="caption">Same wall, same visit: mould on the left, clean blocks on the right.</figcaption></figure></div></section>
-<section class="section"><div class="wrap split split--flip"><div class="prose"><h2>One local business, start to finish</h2><p>Don's Outdoor Cleaning is locally owned and based in Killarney Vale on the Central Coast. Don does the clean and the finish that protects it, so the driveway we pressure clean can be sealed by the same people, with no handing you between trades.</p><p>We move the pot plants, cover what needs covering, and leave your garden the way we found it.</p><p class="signoff">Don's Outdoor Cleaning</p><p class="more-link"><a href="${p}about/">More about us →</a></p></div><ul class="statements"><li>Locally owned</li><li>$20 million public liability</li><li>7 days, 7am to 5pm</li></ul></div></section>
+<section class="section section--light"><div class="wrap wall"><div><h2>Same wall, same visit.</h2><div class="prose"><p>Left is what shade and a wet Coast winter do to outdoor walls. Right is the same wall once the mould comes off. Salt air and humidity grow it fast round here.</p><p class="more-link"><a href="${p}mould-removal/">More on mould removal →</a></p></div></div><figure class="shot"><div class="frame frame--21x9 frame--pano">${picture({ prefix: p, base: "images/photos/jobs/mould-split", widths: [1600, 1200, 800], width: 1600, height: 900, alt: wallAlt, mobile: { base: "images/photos/jobs/mould-split-mobile", widths: [1200, 900, 600] } })}</div><figcaption class="caption">Same wall, same visit: mould on the left, clean blocks on the right.</figcaption></figure></div></section>
+<section class="section"><div class="wrap split split--flip"><div class="prose"><h2>One local business, start to finish</h2><p>Don's Outdoor Cleaning is locally owned and based in Killarney Vale on the Central Coast. Don does the clean and the finish that protects it, so the driveway we pressure clean can be sealed by the same people, with no handing you between trades.</p><p>We move the pot plants, cover what needs covering, and leave your garden the way we found it.</p><p class="signoff">Don's Outdoor Cleaning</p><p class="more-link"><a href="${p}about/">More about us →</a></p></div><ul class="statements"><li>Locally owned</li><li>Free quotes</li><li>7 days, 7am to 5pm</li><li>Killarney Vale local</li><li>$20 million public liability</li><li>Dulux accredited for epoxy flake floors</li></ul></div></section>
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How a job goes", [
   ["Send a photo or call.", "Ring, text or use the form. A couple of photos and your suburb is usually enough to start."],
@@ -353,7 +352,7 @@ ${steps("How we do it", [
 ])}
 ${suits(
   ["Concrete driveways", "Front paths and side passages", "Patios and entertaining areas", "Pavers", "Brick paving and steps", "Brickwork"],
-  ["Render and painted walls (see <a href=\"" + p + "mould-removal/\">mould removal and soft washing</a>)", "Soft, old or crumbling pavers", "Sandstone"],
+  ["Render and painted walls (see <a href=\"" + p + "house-soft-wash/\">House exterior</a> and <a href=\"" + p + "mould-removal/\">Walls & render</a>)", "Soft, old or crumbling pavers", "Sandstone"],
 )}
 ${maintain("A driveway under trees goes green again, and a regular clean is a quicker job than a big one.", p)}
 ${faq("Driveway questions", [
@@ -388,12 +387,11 @@ function mould() {
 ${hero({
   angle: "2deg",
   fade: true,
-  h1: "Exterior mould removal and house soft washing.",
-  lead: "Don gets the black and green off render, painted brick and eaves, and soft washes the house when high pressure would be too hard.",
+  h1: "Exterior mould removal on the Central Coast.",
+  lead: "We get the black and green off render, painted brick and eaves without taking your paint with it.",
   formHtml: form({ prefix: p, page: "mould-removal", heading: "Send a photo of the wall", selected: "mould", photosFirst: true, hero: true }),
 })}
 <section class="section"><div class="wrap prep-grid"><figure class="shot"><div class="frame frame--3x2">${picture({ prefix: p, base: "images/photos/jobs/mould-hero", widths: [1600, 1200, 800], width: 1600, height: 1067, alt: mouldAlt, eager: true, sizes: "(max-width: 860px) 100vw, 46vw" })}</div><figcaption class="caption">Black mould on the left, clean blocks on the right.</figcaption></figure><div class="prose"><h2>Why it comes back on the Coast</h2><p>Mould and algae love three things, and the Coast hands out all three. Humid air off the ocean and the lakes. Shade from the house next door, the fence or the tree you'd never cut down. And damp that sits on a south-facing wall for days after rain.</p><p>Salt air doesn't help either. It leaves a film on render and paint that holds moisture, and a wall that stays damp grows something.</p><p>So it comes back. How fast depends on your wall: a sunny, breezy one can stay clean for a long while, a shaded one much sooner. Cleaning it before it gets a hold is easier on the paint and on your wallet.</p></div></div></section>
-<section class="section" id="soft-washing"><div class="wrap split"><div class="prose"><h2>House soft washing</h2><p>Some surfaces need a gentler wash than a driveway. Soft washing uses lower pressure and the right treatment to lift mould, algae and film off paint, render and cladding without chewing the finish.</p><p>If your walls are chalky, flaking or just too soft for a hard blast, soft washing is the safer path. Send a photo and Don will say which method suits.</p></div><figure class="shot"><div class="frame frame--3x2">${picture({ prefix: p, base: "images/photos/jobs/mould-split", widths: [1600, 1200, 800], width: 1600, height: 900, alt: "Backyard retaining walls mid soft wash and mould clean, dirty on one side and bright on the other.", sizes: "(max-width: 860px) 100vw, 46vw" })}</div><figcaption class="caption">A gentler wash still leaves a clear before and after.</figcaption></figure></div></section>
 ${sound("Sound like your walls?", ["Black spots spreading on the south side", "Green streaks under the eaves", "The wall behind the hot water system", "Grey film on painted brick", "Mould on the retaining wall by the drive", "It came back after you scrubbed it", "The house is going on the market", "The paint's fine, the wall just looks dirty"])}
 <div class="hose-run"><div class="hose-run__body">
 ${steps("How we do it", [
@@ -402,7 +400,7 @@ ${steps("How we do it", [
   ["Clean it off gently.", "Render and paint get a lighter touch than a driveway, then the wall and the garden bed below get rinsed."],
 ])}
 ${suits(
-  ["Rendered walls", "Painted brick", "Bare brick and block", "Under the eaves", "Retaining and garden walls", "Whole-house soft washing"],
+  ["Rendered walls", "Painted brick", "Bare brick and block", "Under the eaves", "Retaining and garden walls", "Fences"],
   ["Flaking or chalky paint", "Timber cladding", "Sandstone"],
 )}
 ${maintain("Shaded walls on the Coast grow it back, and a regular treat keeps it in check.", p)}
@@ -410,6 +408,7 @@ ${faq("Mould questions", [
   ["Will it damage my render or paint?", "<p>Not if it's done gently. High pressure on render can strip paint and leave marks, which is why we check the wall first and keep the pressure down. If the paint is already failing, we'll tell you.</p>"],
   ["How long until the mould comes back?", "<p>It depends on shade and airflow. Sunny walls stay clean much longer than a damp south side.</p>"],
   ["Is it safe for my plants and pets?", "<p>We rinse the garden beds and ask you to keep pets inside while we work.</p>"],
+  ["Is this the same as a house wash?", `<p>Not quite. Mould removal goes after the black and green patches on a wall. A house soft wash cleans the whole outside of the house. Plenty of jobs end up being both. <a href="${p}house-soft-wash/">More on house soft washing →</a></p>`],
   ["Can you do two-storey walls?", "<p>Send a photo that shows how high the wall is. We'll tell you if we can reach it safely.</p>"],
   ["Do I need to be home?", "<p>Not always. We'll need access to the walls and an outside tap.</p>"],
 ])}
@@ -423,11 +422,61 @@ ${quoteBlock({ prefix: p, page: "mould-removal", h2: "Send us a photo of the wal
     page: "mould-removal",
     nav: "services",
     bodyClass: "page-mould",
-    title: "Exterior Mould Removal & Soft Washing Central Coast | Don's",
-    description: "Exterior mould removal and house soft washing on the Central Coast. Gentle on paint and render. Free quotes.",
+    title: "Exterior Mould Removal Central Coast | Don's",
+    description: "Exterior mould removal on the Central Coast. Black and green growth off render, painted brick and eaves, without stripping the paint. Free quotes.",
     og: "og-mould-removal-1200x630.jpg",
     ogAlt: "Before and after mould removal on a retaining wall.",
-    crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "Mould removal & soft washing" }]),
+    crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "Walls & render" }]),
+    main,
+  }));
+}
+
+function softWash() {
+  const p = "../";
+  const softAlt = "Masonry retaining wall mid-clean: dirty on one side, rinsed bright on the other, hedge and wand in frame.";
+  const main = `
+${hero({
+  angle: "1deg",
+  fade: true,
+  h1: "House soft washing on the Central Coast.",
+  lead: "We wash the whole outside of your house at low pressure, so the grime, cobwebs and grey film come off and the paint stays on.",
+  formHtml: form({ prefix: p, page: "house-soft-wash", heading: "Free quote for your house wash", selected: "soft-wash", hero: true }),
+})}
+<section class="section"><div class="wrap split"><div class="prose"><h2>Soft, not blasted</h2><p>A house isn't a driveway. Paint, render, weatherboards, window seals and flyscreens don't like a high pressure jet, and blasting a wall can leave it looking worse than before: stripes, bare patches, water behind the cladding.</p><p>A soft wash does it the other way round. A cleaning wash goes on at low pressure and does the work, breaking down the grime, cobwebs and the grey and green film that builds up on the Coast. Then it all gets rinsed off, top to bottom, at a pressure the paint can handle.</p><p>It's the same idea we use on a mouldy wall, just over the whole house. If one wall is black with mould, we'll treat that patch properly while we're there.</p><p class="note">low pressure, proper wash</p></div><figure class="shot"><div class="frame frame--3x2">${picture({ prefix: p, base: "images/photos/jobs/mould-split", widths: [1600, 1200, 800], width: 1600, height: 900, alt: softAlt, eager: true, sizes: "(max-width: 860px) 100vw, 46vw" })}</div><figcaption class="caption">Example photo of a masonry wall mid-clean. A whole-house wash looks the same idea: low pressure, top to bottom.</figcaption></figure></div></section>
+${sound("Sound like your house?", ["Grey film over the paint", "Cobwebs and spider marks under the eaves", "Green streaks down the shady side", "Dirt splash along the bottom of the walls", "Salt haze on the side facing the water", "Dusty window frames and flyscreens", "Selling soon, or the house is going on the market", "You'd rather wash it than paint it"])}
+<div class="hose-run"><div class="hose-run__body">
+${steps("How we do it", [
+  ["Close up and cover.", "Windows shut, plants rinsed down or covered, and outdoor furniture moved off the walls."],
+  ["Wash on, low pressure.", "The cleaning wash goes on from the bottom up and is left to do its work."],
+  ["Rinse from the top.", "Everything gets rinsed off from the eaves down at low pressure, then the garden beds and paths get a final rinse."],
+])}
+${suits(
+  ["Rendered and painted homes", "Brick and brick veneer", "Weatherboard and fibre cement cladding", "Eaves and soffits", "Fascias and window frames", "Garage doors and front doors"],
+  ["Flaking or chalky paint (we'll tell you before we start)", "Timber with a failing stain or oil finish", "Windows with old or broken seals"],
+)}
+${maintain("Salt air and shade put the film back on a Coast house, so a wash every so often keeps it from building up.", p)}
+${faq("House wash questions", [
+  ["What's a soft wash?", "<p>It's washing a house with a cleaning solution at low pressure, then rinsing it off gently, instead of blasting it with a high pressure jet. The wash does the cleaning, so the paint and render aren't put through a beating.</p>"],
+  ["Will it damage my paint or render?", "<p>Sound paint and render handle a soft wash well. If the paint is already flaking or chalky, some may come off whatever method is used, so we look first and tell you before we start.</p>"],
+  ["Is it safe for my garden and pets?", "<p>We rinse the garden beds before and after, and ask you to keep pets inside while we work.</p>"],
+  ["How long does a house take?", "<p>It depends on the size of the house and how dirty it is. Send a photo of each side and we'll give you an idea with the quote.</p>"],
+  ["Is a house wash the same as mould removal?", `<p>Not quite. A house wash cleans the whole outside. Mould removal goes after the black and green patches that have set in. Plenty of jobs are both, and we'll quote them together. <a href="${p}mould-removal/">More on mould removal →</a></p>`],
+])}
+${others(p, "soft-wash")}
+</div>
+${quoteBlock({ prefix: p, page: "house-soft-wash", h2: "Let's give the house a wash", selected: "soft-wash" })}
+</div>`;
+  write("house-soft-wash/index.html", doc({
+    prefix: p,
+    path: "/house-soft-wash/",
+    page: "house-soft-wash",
+    nav: "services",
+    bodyClass: "page-soft-wash",
+    title: "House Soft Wash Central Coast | Don's Outdoor Cleaning",
+    description: "House soft washing on the Central Coast. Low pressure and the right wash for render, brick and cladding, so the grime goes and the paint stays.",
+    og: "og-mould-removal-1200x630.jpg",
+    ogAlt: "Masonry wall mid-clean, dirty on one side and rinsed bright on the other.",
+    crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "Services" }, { label: "House exterior" }]),
     main,
   }));
 }
@@ -584,7 +633,7 @@ ${hero({
   lead: "High pressure cleaning, exterior mould removal, house soft washing, concrete sealing and epoxy flake floors across the Central Coast NSW.",
   formHtml: form({ prefix: p, page: "about", heading: "Free quote", hero: true }),
 })}
-<section class="section section--snug"><div class="wrap about-top"><div class="note-card"><p>Thanks for having a look. We're a local business, so the job you book is the job we turn up to do. Send a photo and we'll tell you honestly what it needs.</p><p class="signoff">Don</p></div><div class="story"><h2>The short story</h2><p>Don runs Don's Outdoor Cleaning. The work that belongs together sits under one roof: high pressure cleaning, exterior mould removal, house soft washing, concrete colour and clear sealing, and epoxy flake flooring.</p><p>It's locally owned, based in Killarney Vale on the Central Coast, and covers about 100 km from home base, plus Newcastle and Northern Sydney.</p><p>Most jobs start the same way: someone looks at a black driveway or a green wall and wonders if it'll ever come back. More often than you'd think, it does.</p></div></div></section>
+<section class="section section--snug"><div class="wrap about-top"><div class="note-card"><p>Thanks for having a look. We're a local business, so the job you book is the job we turn up to do. Send a photo and we'll tell you honestly what it needs.</p><p class="signoff">Don</p></div><div class="story"><h2>The short story</h2><p>Don's Outdoor Cleaning does five jobs that belong together: high pressure cleaning, house soft washing, exterior mould removal, concrete colour and clear sealing, and epoxy flake floors. One call covers the clean and the finish that protects it.</p><p>The business belongs to Don, and it's based in Killarney Vale. We work up and down the Coast first, and travel up to 100 km, so Newcastle and Northern Sydney are in reach too. We carry $20 million public liability cover, and we're Dulux accredited for epoxy flake flooring.</p><p>Most jobs start the same way: someone looks at a black driveway or a green wall and wonders if it'll ever come back. More often than you'd think, it does.</p></div></div></section>
 <section class="section section--light section--snug"><div class="wrap"><h2>How we look after your place</h2><ul class="approach"><li><h3>Plants and furniture first.</h3><p>Pot plants get moved, garden beds get covered or rinsed, and outdoor furniture goes somewhere dry.</p></li><li><h3>The right pressure for the surface.</h3><p>Concrete gets the full force, render and paint get a gentle touch, and we set up for what's there.</p></li><li><h3>A clear quote.</h3><p>You know what's included, clean only, clean and seal, or the full floor, before anything is booked.</p></li><li><h3>Clean up after.</h3><p>Paths rinsed, edges tidied, and your place left the way we found it, minus the grime.</p></li></ul></div></section>
 <div class="hose-run"><div class="hose-run__body">
 ${steps("From first call to finished", [
@@ -597,6 +646,7 @@ ${steps("From first call to finished", [
   ["Keeping it clean.", "A return visit when it's due, if you'd like one."],
 ], { long: true })}
 <section class="section section--light"><div class="wrap"><h2>Business details</h2><dl class="defs"><div><dt>Trading name</dt><dd>Don's Outdoor Cleaning</dd></div><div><dt>Legal name</dt><dd>DLSL Pty Ltd</dd></div><div><dt>ABN</dt><dd>56 627 128 385</dd></div><div><dt>Based in</dt><dd>Killarney Vale, Central Coast NSW</dd></div><div><dt>Areas</dt><dd>Central Coast NSW within about 100 km, Newcastle and Northern Sydney</dd></div><div><dt>Hours</dt><dd>7 days, 7am to 5pm</dd></div><div><dt>Public liability</dt><dd>$20 million</dd></div><div><dt>Accreditation</dt><dd>Dulux accredited for epoxy flake flooring</dd></div><div><dt>Phone</dt><dd><a href="tel:0428652356">0428 652 356</a></dd></div><div><dt>Email</dt><dd><a href="mailto:donsoutdoorcleaning2017@gmail.com">donsoutdoorcleaning2017@gmail.com</a></dd></div></dl></div></section>
+<section class="section"><div class="wrap reviews"><h2>Reviews on hipages</h2><p>5.0 from 83 ratings on hipages.</p><p class="more-link"><a href="https://hipages.com.au/connect/donsoutdoorcleaning" target="_blank" rel="noopener noreferrer">Read what customers say about us on hipages →</a></p></div></section>
 </div>
 ${quoteBlock({ prefix: p, page: "about", h2: "Let's take a look at the job" })}
 </div>`;
@@ -606,8 +656,8 @@ ${quoteBlock({ prefix: p, page: "about", h2: "Let's take a look at the job" })}
     page: "about",
     nav: "about",
     bodyClass: "page-about",
-    title: "About Don's Outdoor Cleaning | Killarney Vale, Central Coast",
-    description: "Don's Outdoor Cleaning is locally owned in Killarney Vale. How we look after your place, how a job runs, and our business details.",
+    title: "About Don's Outdoor Cleaning | Locally Owned, Central Coast",
+    description: "Locally owned and based in Killarney Vale. How we look after your place, how a job runs, and our business details, ABN and insurance.",
     crumb: crumb(p, [{ href: "/", label: "Home" }, { label: "About" }]),
     main,
   }));
@@ -739,6 +789,7 @@ ${hero({
 home();
 pressure();
 mould();
+softWash();
 sealing();
 epoxy();
 areas();

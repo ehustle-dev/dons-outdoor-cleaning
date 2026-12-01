@@ -9,6 +9,7 @@ export default defineConfig({
         main: resolve(__dirname, "index.html"),
         pressure: resolve(__dirname, "pressure-cleaning/index.html"),
         mould: resolve(__dirname, "mould-removal/index.html"),
+        softwash: resolve(__dirname, "house-soft-wash/index.html"),
         sealing: resolve(__dirname, "concrete-sealing/index.html"),
         epoxy: resolve(__dirname, "epoxy-floors/index.html"),
         areas: resolve(__dirname, "service-areas/index.html"),
